@@ -8,6 +8,18 @@ MagiLamp is an open-source framework by Juliano Kimura (JK). It helps people and
 
 Imagine a workshop moves from 14:00 to 16:00 UTC. If the calendar goes offline, can a different assistant find the correction, cite its source and leave the announcement for the organizer to approve?
 
+## The first wish belongs to the person doing the work
+
+**Field Note 01 · 24 December 2026**
+
+A workshop organizer wants to stop entering the same correction twice. She keeps a separate draft because, in her calendar, saving a change sends an email. Which step would you remove?
+
+- **Start with the individual.** Ask what they want to change and what their experience taught them to protect. The person doing the work leads the experiment.
+- **Make room for a MagiLamp Sandbox.** Budget time to test with fictional data, live actions disabled and a way to start over.
+- **Open the problem to other disciplines.** In a MagiLamp Open Innovation Ideathon, a small Two-Pizza Squad turns one concern into a test another team can repeat. Anyone can contribute.
+
+[Read the field note and try the hidden send test](https://github.com/MagiLamp/.github/blob/main/field-notes/the-first-wish.md). No live calendar or coding skills required.
+
 ## Propose an improvement
 
 A **MagiLamp Improvement Proposal (MIP)** describes one change and how someone else can test it. Start with three questions.
