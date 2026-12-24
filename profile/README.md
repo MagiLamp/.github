@@ -8,6 +8,18 @@ MagiLamp is an open-source framework by Juliano Kimura (JK). It helps people and
 
 Imagine a workshop moves from 14:00 to 16:00 UTC. If the calendar goes offline, can a different assistant find the correction, cite its source and leave the announcement for the organizer to approve?
 
+## The right to ask
+
+**Field Note 02 · 24 December 2026**
+
+“I asked whether we could afford the room. Why did you send me the entire budget?”
+
+A workshop organizer needs one answer from Finance. The company president wants confidential figures to stay private. What should a new AI assistant inherit when it takes over?
+
+**The lesson can travel. Permission must be checked again.** Keep the reason for a decision, preserve earlier revisions and verify who issued the current one. Try switching assistants just after Finance withdraws permission. Even a genuine approval can be out of date.
+
+[Try the confidential quote exercise](https://github.com/MagiLamp/.github/blob/main/field-notes/the-right-to-ask.md) and explore where homomorphic encryption and zero-knowledge proofs could help. These are proposed approaches.
+
 ## The first wish belongs to the person doing the work
 
 **Field Note 01 · 24 December 2026**
