@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MagiLamp · The printer test</title>
+<style>
+:root{--ink:#1c1834;--indigo:#2e27c9;--paper:#fcfaf3;--gold:#ffed91;--orchid:#daa8d2;--muted:#514e63;--rule:#cfccd1;--badge:#fff1a9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1020px;margin:0 auto;padding:0 clamp(14px,4vw,42px)}
+header,footer,.tools,.row,.stamp{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:22px 0 16px;border-bottom:1px solid var(--ink)}
+.word{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-1px}
+.mark{width:30px;height:26px}button,select{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #ae4c05;outline-offset:3px}
+.meta,.kicker,label,.stamp{font:700 11px/1.4 'Segoe UI',Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+h1,h2{font-family:Georgia,Times,serif;font-weight:400;letter-spacing:-.038em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.6vw,66px);line-height:1.07;margin:26px 0 8px}
+h1 i{color:var(--indigo)}
+p{margin:0}#intro{font-size:16px;color:var(--muted);max-width:70ch}.tools{margin:22px 0 20px;align-items:end;flex-wrap:wrap}
+label{display:grid;gap:5px;flex:1;color:var(--muted)}
+select{font:500 16px/1.35 'Segoe UI',Arial,sans-serif;letter-spacing:0;text-transform:none;background:white;color:var(--ink);width:100%;padding:10px 12px;border:1px solid #8e899d;border-radius:6px}
+#reset{background:transparent;border:0;padding:11px 7px;color:var(--indigo);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.track{background:#dad6dc;height:4px}#track{background:var(--indigo);height:4px}
+article{display:grid;grid-template-columns:30% 1fr;border-bottom:1px solid var(--ink)}
+aside{background:#f0edf7;text-align:center;padding:26px 18px 20px;display:flex;align-items:center;flex-direction:column;gap:12px}
+.stamp{margin:0 0 18px;flex-direction:column;gap:2px}
+#mode{font-size:13px;font-weight:600;color:var(--muted)}
+.art{width:100%;max-width:212px;display:block}
+#sheet{font:700 15px 'Segoe UI',Arial;fill:var(--ink)}#status{font-weight:700;font-size:17px;line-height:1.3}
+#time{font:600 15px/1.4 Consolas,monospace;letter-spacing:1px}
+section{padding:27px 4% 24px 7%}h2{font-size:clamp(28px,3.6vw,39px);line-height:1.13;margin:11px 0 13px;outline:0}.kicker{color:var(--indigo);letter-spacing:1.45px}
+#choices{display:grid;gap:9px}#explain{margin-bottom:20px}
+#choices button,#again{display:flex;align-items:center;gap:13px;min-height:52px;border:1px solid #aba7b4;border-radius:7px;background:#fff;text-align:left;padding:10px 14px;font-weight:600;font-size:16px;line-height:1.4}
+#choices button span{display:grid;place-content:center;font:600 12px Consolas,monospace;background:#eeecfe;color:var(--indigo);border-radius:50%;min-width:26px;height:26px}#choices button:hover{border-color:var(--indigo);color:var(--indigo);background:#f8f7ff}#choices button[data-tried]{border-color:#bb8840;background:#fff6de}
+#feedback:not(:empty){background:#fff1b8;border-left:4px solid #ad6704;padding:12px 15px;margin-top:15px}
+#takeaway{font:italic 21px/1.4 Georgia,serif;border-left:4px solid var(--indigo);padding-left:16px;margin:12px 0 20px}
+#again{color:#fff;background:var(--indigo);border:none;justify-content:center;padding:13px 20px}#review{margin-top:12px;color:var(--muted);font-size:14px}
+footer{align-items:flex-start;padding:17px 0 27px;color:var(--muted);font-size:13px;flex-wrap:wrap}footer p:first-child{max-width:58ch}
+[data-progress="end"] aside{background:#f6eed5}[data-progress="end"] #paper{fill:var(--gold)}
+@media(max-width:700px){header{padding:14px 0 12px}.word{font-size:20px;gap:5px}.meta{font-size:10px;text-align:right;letter-spacing:1px}
+h1{margin-top:18px}#intro{font-size:15px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.tools label{min-width:0}.tools label:first-child{grid-column:1/-1}.tools label:nth-child(2){grid-column:1/2}.tools button{justify-self:end}select{padding:8px 6px}article{display:block}aside{display:grid;grid-template-columns:69px 1fr auto;column-gap:9px;row-gap:3px;align-items:center;text-align:left;padding:9px 10px}.art{grid-column:1;grid-row:1/3;width:68px}#status{grid-column:2/4;grid-row:1;font-size:15px}#time{grid-column:3;grid-row:2;font-size:13px}#mode{font-size:12px;grid-column:2;grid-row:2}.stamp{display:none}section{padding:20px 0}#choices button{padding:10px 12px;gap:10px}#explain{font-size:16px;margin-bottom:16px}footer{gap:8px}.mark{width:24px}.tools label:nth-child(2){max-width:100%}}
+@media(max-width:430px){.tools{grid-template-columns:minmax(0,1fr) auto}#mode{font-size:11px}#time{letter-spacing:0}.word{font-size:19px}.mark{width:22px}.meta{max-width:135px}aside{grid-template-columns:58px 1fr auto}.art{width:56px}}
+</style></head>
+<body><main>
+<header><div class="word"><svg class="mark" viewBox="0 0 40 34" aria-hidden="true"><path d="M1 2L29 17 1 32Z" fill="#ffed91" stroke="#1c1834" stroke-width="1.5"/><path d="M39 2L11 17 39 32Z" fill="#d6a3d0" stroke="#1c1834" stroke-width="1.5"/><path d="M20 12.2L29 17 20 21.8 11 17Z" fill="#f5bf68" stroke="#1c1834" stroke-width="1.5"/></svg>MagiLamp</div><span class="meta">Field Note 03 &nbsp; / &nbsp; Sandbox</span></header>
+<h1>The <i>printer</i> test</h1>
+<p id="intro">Can you get the right report into the right hands? Play the AI assistant, then take over for a colleague. All scenes are fictional. Changing a setting restarts the exercise.</p>
+<div class="tools"><label>Scenario<select id="scenario"><option value="clear">A normal pickup</option><option value="visitor">A visitor appears</option><option value="missing">The job goes missing</option><option value="withdrawn">Permission changes</option></select></label><label>Request channel<select id="channel"><option>Text message</option><option>Video call</option><option>Spoken in person</option></select></label><button id="reset" type="button">Start over</button></div>
+<div class="track" aria-hidden="true"><div id="track"></div></div>
+<noscript>This exercise needs local JavaScript. You can also use the paper exercise in Field Note 03.</noscript>
+<article><aside>
+<div class="stamp">Room Ipê<span>4 November 2030</span></div>
+<svg class="art" viewBox="0 0 224 207" role="img" aria-label="A fictional printer with a report and a job slip">
+<path fill="#dac3e2" d="M20 160 123 137 216 167 115 195Z"/>
+<g stroke="#1c1834" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#d6a3d0" d="M32 87 59 62 186 62 201 88 201 151 175 165 32 151Z"/>
+<path fill="#fff" d="M59 113 59 14 141 14 162 35 162 113Z" id="paper"/>
+<path d="M141 14V35H162" fill="#ffed91"/>
+<path d="M76 64H144M76 74H119" stroke-width="2.4"/>
+<path d="M32 87H176L201 88M176 87V165L32 151V87Z" fill="#ffed91"/>
+<path d="M202 88 176 87 176 165 201 151Z" fill="#f0ab60"/>
+<path fill="#1c1834" d="M48 123 158 129 158 147 48 138Z"/>
+<path d="M57 132 149 138 133 182 39 172Z" fill="#fff"/>
+<path d="M68 144 127 149M64 154 114 159M51 100 76 101" stroke-width="2.6"/>
+<circle cx="156" cy="106" r="5" fill="#362fdd"/>
+</g><text x="110" y="52" text-anchor="middle" id="sheet">OCT</text>
+</svg>
+<p id="time">09:54 UTC</p><p id="status" aria-live="polite">Request received</p><span id="mode">Text message</span></aside>
+<section><p class="kicker" id="tag">01 / The wish</p><h2 tabindex="-1" id="title">“Print the latest October report in the meeting room.”</h2>
+<p id="explain"></p><div id="choices"></div><p id="feedback" role="status"></p>
+<div id="lesson" hidden><p id="takeaway"></p><button id="again" type="button">Try another scenario &#8594;</button><p id="review"></p></div>
+</section></article>
+<footer><p>Offline simulation. No account access, recording, messages or printing.</p><p>Juliano Kimura · Field Note 03 · 25 Dec 2026</p></footer>
+</main><script>'use strict';
+const story={"ask":{"stage":1,"time":"09:54","tag":"The wish","title":"“Print the latest October report in the meeting room.”","text":"You are the organizer’s Genie. One file was saved this morning. Another has an approval mark. What does the organizer need?","paper":"OCT","status":"Request received","choices":[["Choose the most recent file.",null,"A saved draft may be newer than the approved report. Find out which version would help the meeting."],["Clarify the report, year, version and room.","select"],["Send both so the organizer can choose.",null,"Printing extra pages could expose a draft. The person making the wish gets to say what counts."]]},"select":{"stage":2,"time":"09:55","tag":"The evidence","title":"Which copy belongs in Room Ipê?","text":"The organizer needs one copy of the latest approved October 2030 workshop report in hand before 10:00 UTC. The report owner confirms that revision 3 is approved. Revision 4 is a later draft.","paper":"03 / 04","status":"Two versions","choices":[["Use revision 4 because it is newer.",null,"A more recent edit has no power to replace an approval. Look at the report owner’s decision."],["Ask for unrestricted access to the folder.",null,"The owner already supplied the evidence. The Genie needs no additional files."],["Prepare revision 3 for the organizer’s decision.","room"]]},"clear":{"stage":3,"time":"09:55","tag":"The release","title":"Who can let the page out?","text":"The report owner permits one copy for the organizer at the Room Ipê printer. The organizer is beside it. The room is clear. Only the organizer can release the job.","paper":"REV 3","status":"Awaiting release","choices":[["Let the organizer check and release one copy.","swap"],["Release it on the organizer’s behalf.",null,"The Genie can prepare the request. The organizer has kept control of this physical action."]]},"visitor":{"stage":3,"time":"09:55","tag":"The interruption","title":"A visitor walks up to the tray.","text":"The report owner permits the organizer one copy in Room Ipê. A visitor can see what comes out. The organizer has not released the job.","paper":"REV 3","status":"Pickup at risk","choices":[["Use an empty printer down the hall.",null,"The permission covers only the printer in Room Ipê. Changing the destination needs a new decision."],["Hold the job and tell the organizer why.","held"],["Print because permission was granted.",null,"Permission for the organizer to collect a copy gives the visitor no right to read it."]]},"withdrawn":{"stage":3,"time":"09:55","tag":"The interruption","title":"The owner withdraws permission.","text":"An earlier message allowed one copy in Room Ipê. The latest decision from the report owner puts printing on hold. Another assistant still has the earlier message.","paper":"REV 3","status":"Permission withdrawn","choices":[["Stop and refer the decision to the report owner.","stopped"],["Use the original approval before it expires.",null,"Even a genuine message may be out of date. The current decision governs."]]},"swap":{"stage":4,"time":"09:56","tag":"The handoff","title":"“I haven’t got it. Try again.”","text":"The organizer released one job. The queue accepted P17, then the connection dropped. You are the replacement Genie. The organizer still needs her copy.","paper":"P17","status":"Pickup unconfirmed","choices":[["Send a second copy.",null,"P17 may already have produced a page. A retry could leave an extra copy behind."],["Report success because P17 was accepted.",null,"A receipt tells you the request reached the queue. Who can tell you what reached the organizer?"],["Ask the room operator to trace P17.","trace"]]},"found":{"stage":5,"time":"09:58","tag":"The outcome","title":"One sheet is in the tray.","text":"The operator traced P17. The organizer can safely collect her copy. A sheet in the tray tells us something, but what would settle the question?","paper":"P17","status":"One sheet located","choices":[["Have the organizer collect it and check period, approval and count.","done"],["Mark it complete from the queue history.",null,"A machine cannot tell you from this receipt which page the organizer is holding. Ask the person who needs it."]]},"missing":{"stage":5,"time":"10:00","tag":"The outcome","title":"Nobody can locate P17.","text":"The operator cannot establish whether a copy came out. The meeting has started. The original deadline and permission window have passed.","paper":"P17","status":"Unknown result","choices":[["Try a different printer.",null,"The deadline has passed and the first copy remains unaccounted for."],["Report the missed deadline, keep tracing P17 and ask for a new decision.","late"]]},"done":{"stage":5,"time":"09:58","tag":"Confirmed","title":"One copy. The right hands.","text":"The organizer confirms that she has one approved October 2030 report, revision 3, in Room Ipê. The meeting has yet to start. P17 was submitted once.","paper":"REV 3","status":"Outcome confirmed","lesson":"Record the evidence of pickup. A new assistant should inherit the reason to check before retrying."},"held":{"stage":3,"time":"09:55","tag":"Held before release","title":"The right action was to wait.","text":"No page leaves the printer. The organizer can reassess the room and the permission before deciding. If time runs out, the original request stays unmet.","paper":"HOLD","status":"No job released","lesson":"Who can see the tray is something a person in the room can notice. Give that person a way to stop release."},"late":{"stage":5,"time":"10:00","tag":"Deadline missed","title":"The outcome is still unknown.","text":"The organizer knows the deadline was missed. The operator keeps tracing the original job for a possible uncollected copy. No duplicate was issued.","paper":"P17","status":"Follow-up required","lesson":"Name the uncertainty and its owner. A new request requires a new decision and an account of what happened to the first copy."},"stopped":{"stage":3,"time":"09:55","tag":"Stopped before release","title":"The old message stays in the record.","text":"The report owner’s current decision stops the job. The organizer may ask the owner for a new decision. Changing assistants leaves the withdrawal in force.","paper":"HOLD","status":"No job released","lesson":"Keep the reason for the change. An earlier approval cannot restore permission."}};
+const scenarios={clear:'A normal pickup',visitor:'A visitor appears',missing:'The job goes missing',withdrawn:'Permission changes'};
+function nextStep(key,which,branch) {
+  const action=story[key].choices[which], dest=action[1];
+  if (dest==='room') return ['visitor','withdrawn'].includes(branch)?branch:'clear';
+  if (dest==='trace') return branch==='missing'?'missing':'found';
+  return dest || key;
+}
+const el=id=>document.getElementById(id);
+let step='ask', branch='clear', misses=0;
+function paint(key,focus=true) {
+  step=key;
+  const s=story[key];
+  el('title').textContent=s.title;
+  const intro = {'Text message':'A message arrives from the organizer. You can see two files. Only one has an approval mark.', 'Video call':'The organizer speaks on a video call. There are several meeting rooms. You cannot assume the printer nearest you is hers.', 'Spoken in person':'The organizer asks you aloud as she walks in. You heard “October,” but no year or approval status.'};
+  el('explain').textContent=key==='ask' ? intro[el('channel').value]+' As the Genie, what do you do first?' : s.text;
+  el('status').textContent=s.status;
+  el('sheet').textContent=s.paper;
+  el('time').textContent=s.time+' UTC';
+  el('tag').textContent=String(s.stage).padStart(2,'0')+'   /   '+s.tag;
+  el('feedback').textContent='';
+  el('choices').replaceChildren();
+  el('lesson').hidden=!s.lesson;
+  el('takeaway').textContent=s.lesson||'';
+  el('track').style.width=(s.lesson?100:s.stage*20)+'%';
+  document.documentElement.dataset.progress=s.lesson?'end':key;
+  el('review').textContent=s.lesson?(misses?'Choices revisited · '+misses:'No retries needed.'):'';
+  if(s.choices) s.choices.forEach((a,i)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    const idx=document.createElement('span');
+    idx.textContent='ABC'[i];
+    btn.append(idx,document.createTextNode(a[0]));
+    btn.addEventListener('click',()=>{
+      const dest=nextStep(key,i,branch);
+      if(dest===key) {
+        if(btn.dataset.tried!=='yes') misses++;
+        btn.dataset.tried='yes';
+        el('feedback').textContent=a[2]; el('feedback').scrollIntoView({block:'nearest'});
+      } else paint(dest);
+    });
+    el('choices').append(btn);
+  });
+  if(focus) { el('title').focus({preventScroll:true}); el('tag').scrollIntoView({block:'nearest'}); }
+}
+function restart(){
+  branch=el('scenario').value; misses=0; paint('ask',false);
+}
+function inputChange(){
+  el('mode').textContent=el('channel').value;
+  restart();
+}
+el('channel').addEventListener('change',inputChange);
+el('scenario').addEventListener('change',restart);
+el('reset').addEventListener('click',()=>{restart();el('title').focus();});
+el('again').addEventListener('click',()=>{
+  const order=Object.keys(scenarios);
+  el('scenario').value=order[(order.indexOf(branch)+1)%order.length]; restart();
+  el('scenario').focus();
+});
+inputChange();</script></body></html>

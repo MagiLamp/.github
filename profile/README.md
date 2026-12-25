@@ -8,6 +8,16 @@ MagiLamp is an open-source framework by Juliano Kimura (JK). It helps people and
 
 Imagine a workshop moves from 14:00 to 16:00 UTC. If the calendar goes offline, can a different assistant find the correction, cite its source and leave the announcement for the organizer to approve?
 
+## The printer test
+
+**Field Note 03 · 25 December 2026**
+
+“Print the latest October report.” The newest file is a draft. The approved copy is one revision older. Which one should an AI assistant choose?
+
+The human **Master** defines success. The **Genie** helps within agreed limits. After the print queue accepts job P17, the connection drops. Switch assistants. Can the next one trace the job without printing twice?
+
+[Read the field note and try the exercise](https://github.com/MagiLamp/.github/blob/main/field-notes/the-printer-test.md) · [Explore MagiLamp](https://magilamp.com/#concept)
+
 ## The right to ask
 
 **Field Note 02 · 24 December 2026**
