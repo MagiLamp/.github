@@ -8,6 +8,16 @@ MagiLamp is an open-source framework by Juliano Kimura (JK). It helps people and
 
 Imagine a workshop moves from 14:00 to 16:00 UTC. If the calendar goes offline, can a different assistant find the correction, cite its source and leave the announcement for the organizer to approve?
 
+## Who made the next shift better?
+
+**Field Note 05 · MagiLamp Governance · 26 December 2026**
+
+A clerk catches a duplicate pickup. A developer adds a check. A colleague tests it with a different AI assistant. The clerk’s speed score falls. Who deserves credit?
+
+Explore a proposed 30-day pilot where business teams set goals, peers across departments test improvements and contributors can earn paid time to experiment. Count each result once and recognize everyone who helped make it possible.
+
+[Read Field Note 05](https://github.com/MagiLamp/.github/blob/main/field-notes/magilamp-governance.md) · [Run the workshop](https://huggingface.co/spaces/magilamp/governance) · [Get the pilot guide](https://github.com/MagiLamp/.github/blob/main/field-notes/committee-pilot.md)
+
 ## MagiLamp Tokenomics
 
 **Field Note 04 · 26 December 2026**

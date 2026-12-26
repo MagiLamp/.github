@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>MagiLamp Governance · Who made the next shift better?</title>
+<style>
+:root{--ink:#24172f;--wine:#78135e;--pale:#f5e8f3;--yellow:#ffdd68;--cream:#fff2be;--gray:#62596a;--green:#005c4c;--line:#ded4de}
+*{box-sizing:border-box}
+body{margin:0;background:#fbf9f6;color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+header,main,footer{max-width:1160px;width:94%;margin:auto}header,nav,.between,.buttons,.brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.between{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:-.8px;font-size:21px;gap:5px}
+header .cap{border-left:1px solid var(--line);padding-left:15px;margin-left:14px}svg{width:39px;height:39px}
+h1,h2,h3,p{margin:0 0 13px}h1,h2{font:normal clamp(33px,4.2vw,56px)/1.12 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(24px,2.9vw,33px)}h3{font-size:17px;line-height:1.32}h1 i{color:var(--wine)}.hero{padding:36px 0 15px}.lead{font-size:17px;max-width:870px;color:var(--gray)}
+.cap{font-size:11px;color:var(--wine);font-weight:780;letter-spacing:1.15px;text-transform:uppercase}
+button,input,select,textarea{font:inherit;color:inherit}button{font-weight:650;border:1px solid var(--line);background:white;border-radius:9px;cursor:pointer;padding:10px 15px;font-size:14px;transition:background .12s}
+button:hover{background:var(--cream)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #117eae;outline-offset:2px}
+nav{gap:6px;margin-bottom:24px}nav button[aria-pressed=true],.main{background:var(--ink);color:white;border-color:var(--ink)}.main:hover{background:var(--wine)}nav button span{opacity:.72;margin-right:6px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.64fr) minmax(0,1fr);align-items:start}
+.box,.brief{padding:clamp(17px,2.35vw,30px);border-radius:18px;background:#fff;border:1px solid var(--line);min-width:0}
+.brief{background:var(--ink);color:white;border-color:var(--ink)}
+.brief .cap{color:var(--yellow)}.brief h2{margin-top:15px;color:white}
+.brief button{background:var(--yellow);color:var(--ink);margin-top:10px;border:0}.brief button:hover{background:var(--cream)}
+dl{margin:5px 0}dt{color:#e8b6db;font-size:13.5px;font-weight:650;margin-top:15px}dd{margin:2px 0 8px;font-size:15px}
+.matrix{display:grid;grid-template-columns:1fr repeat(3,1.25fr);gap:5px;margin:18px 0 12px}
+.matrix>*{display:flex;justify-content:center;align-items:center;min-width:0;padding:12px 7px;background:var(--pale);border-radius:8px;font-size:14px;font-weight:650;text-align:center;line-height:1.32;overflow-wrap:anywhere;hyphens:auto}
+.matrix .vertical{background:var(--cream)}.matrix .corner{background:var(--ink);color:white;font-size:12px}
+.matrix button{min-height:94px;background:#f6f4f1;border:1px solid transparent;font-size:14px;font-weight:540}
+.matrix button:hover{border-color:var(--wine);background:var(--cream)}
+.matrix button[aria-pressed=true]{background:var(--wine);color:white;font-weight:700}
+small,.note,footer{font-size:13.5px;color:var(--gray)}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 0}
+.three>div{border-top:2px solid var(--wine);padding-top:16px;font-size:14.5px}
+.fieldset{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px;margin:13px 0}
+label{font-size:14px;font-weight:630;display:block}
+input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #af9fad;border-radius:7px;background:#fffcfa;font-weight:460;font-size:16px}
+input:invalid{border-color:#a21a48}textarea{display:block;resize:vertical;min-height:96px}
+select{cursor:pointer}hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.check{display:flex;gap:10px;margin:10px 0;font-weight:480}input[type=checkbox]{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--wine)}
+.pill{background:var(--cream);color:var(--ink);border-radius:9px;font-size:14px;padding:14px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+#stats div{background:#ffffff10;border-radius:10px;padding:12px}#stats span{font:30px Georgia;color:var(--yellow);display:block}#stats small{color:white}
+.awards{list-style:none;padding:0;margin:22px 0 0}.awards li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #ffffff36;padding:10px;font-size:14px}.awards li.here{background:var(--yellow);color:var(--ink);border-radius:8px}
+#saved{color:var(--green);font-weight:600;font-size:14px;margin-top:12px}
+#sheet{white-space:pre-wrap;overflow-wrap:anywhere;font:14.2px/1.6 system-ui;max-height:615px;overflow:auto;margin:0}
+footer{border-top:1px solid var(--line);padding:15px 0 30px;margin-top:30px}
+a{color:var(--wine)}[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.three{grid-template-columns:1fr}.matrix button{min-height:72px}.hero{padding-top:23px}header .cap{display:none}}
+@media(max-width:560px){.matrix>*{font-size:12px;padding:8px 3px}.matrix button,.matrix .corner{font-size:12px}.matrix{grid-template-columns:1.05fr 1.16fr 1fr 1fr;gap:3px;margin-left:-10px;margin-right:-10px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}nav button{padding:12px 2px;font-size:13.5px}nav button span{display:none}.lead{font-size:15px}.fieldset{grid-template-columns:1fr}header{padding:10px 0}.brand{font-size:19px}.cap{font-size:10px}.box{padding:16px}h1{font-size:32px}.buttons button{padding:9px}}
+@media print{body{background:white}header,nav,.hero,footer,#map,#sim,#inputs,.noprint{display:none!important}main{width:100%}#brief,.grid{display:block!important}.brief{color:black;background:white;border:0;padding:0}#sheet{overflow:visible;max-height:none;white-space:pre-wrap;font-size:11pt}.brief h2{color:black}.brief .cap{color:black}}
+
+.links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:650}a{text-underline-offset:3px}
+.reading{margin-top:40px;scroll-margin-top:18px;border-top:1px solid var(--line);padding:24px 0 4px}
+.reading summary{cursor:pointer;font-size:clamp(19px,2.3vw,26px);font-weight:650;color:var(--wine)}
+.reading summary:focus-visible{outline:3px solid #117eae;outline-offset:3px}
+article{max-width:760px;margin:22px auto 30px;font:17px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+article h2{margin-top:34px}article p{margin-bottom:1.1em}
+article blockquote{margin:25px 0;background:var(--cream);padding:20px;border-left:4px solid var(--wine);font:23px/1.35 Georgia,serif}
+article blockquote p{margin:0}article li{margin:10px 0}
+article table{border-collapse:collapse;font:14.5px/1.5 system-ui;width:100%;margin-bottom:24px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:11px}th{background:var(--pale)}.tablebox{overflow:auto;margin-bottom:20px}.back{font-size:15px;font-weight:700}#stats span{overflow-wrap:anywhere}#stats>div{min-width:0}
+@media(max-width:560px){.links{gap:10px;font-size:13px}article{font-size:16px}td,th{padding:7px}article table{font-size:13px;min-width:320px}.awards li{flex-wrap:wrap}.reading{margin-top:25px;padding-top:18px}}
+@media print{.reading{display:none!important}}
+</style></head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-6.000 9.955 77.200 77.200" width="309" height="309" xmlns:c2pa="http://c2pa.org/manifest"><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M27.168 20.312 L32.600 29.727 L21.736 29.727Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M38.032 20.312 L43.463 29.727 L32.600 29.727Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M27.168 20.312 L38.032 20.312 L32.600 29.727Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M21.736 29.727 L27.168 39.141 L16.305 39.141Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M32.600 29.727 L38.032 39.141 L27.168 39.141Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M43.463 29.727 L48.895 39.141 L38.032 39.141Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M21.736 29.727 L32.600 29.727 L27.168 39.141Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M32.600 29.727 L43.463 29.727 L38.032 39.141Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M16.305 39.141 L21.737 48.555 L10.873 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M27.168 39.141 L32.600 48.555 L21.737 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M38.032 39.141 L43.464 48.555 L32.600 48.555Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M48.895 39.141 L54.327 48.555 L43.464 48.555Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M16.305 39.141 L27.168 39.141 L21.737 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M27.168 39.141 L38.032 39.141 L32.600 48.555Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M38.032 39.141 L48.895 39.141 L43.464 48.555Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M10.873 48.555 L16.305 57.969 L5.441 57.969Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M21.736 48.555 L27.168 57.969 L16.305 57.969Z"/><path fill="#fff3b0" stroke="#fff3b0" stroke-width=".2" stroke-linejoin="round" d="M32.600 48.555 L38.032 57.969 L27.168 57.969Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M43.463 48.555 L48.895 57.969 L38.032 57.969Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M54.327 48.555 L59.759 57.969 L48.895 57.969Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M10.873 48.555 L21.736 48.555 L16.305 57.969Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M21.736 48.555 L32.600 48.555 L27.168 57.969Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M32.600 48.555 L43.463 48.555 L38.032 57.969Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M43.463 48.555 L54.327 48.555 L48.895 57.969Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M5.441 57.969 L10.873 67.383 L0.010 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M16.305 57.969 L21.736 67.383 L10.873 67.383Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M27.168 57.969 L32.600 67.383 L21.736 67.383Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M38.032 57.969 L43.463 67.383 L32.600 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M48.895 57.969 L54.327 67.383 L43.463 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M59.759 57.969 L65.191 67.383 L54.327 67.383Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M5.441 57.969 L16.305 57.969 L10.873 67.383Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M16.305 57.969 L27.168 57.969 L21.736 67.383Z"/><path fill="#fff3b0" stroke="#fff3b0" stroke-width=".2" stroke-linejoin="round" d="M27.168 57.969 L38.032 57.969 L32.600 67.383Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M38.032 57.969 L48.895 57.969 L43.463 67.383Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M48.895 57.969 L59.759 57.969 L54.327 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M10.873 67.383 L16.305 76.797 L5.441 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M21.737 67.383 L27.168 76.797 L16.305 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M32.600 67.383 L38.032 76.797 L27.168 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M43.464 67.383 L48.895 76.797 L38.032 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M54.327 67.383 L59.759 76.797 L48.895 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M0.010 67.383 L10.873 67.383 L5.441 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M10.873 67.383 L21.737 67.383 L16.305 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M21.737 67.383 L32.600 67.383 L27.168 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M32.600 67.383 L43.464 67.383 L38.032 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M43.464 67.383 L54.327 67.383 L48.895 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M54.327 67.383 L65.191 67.383 L59.759 76.797Z"/></svg> MagiLamp <span class="cap" id="sub"></span></div><div class="links"><a href="#story">Field Note 05</a><a href="#pilot">30-day guide</a></div></header>
+<main id="workshop"><div class="hero"><p class="cap">Field Note 05 &nbsp; / &nbsp; Proposed company pilot</p><h1 id="title"></h1><p class="lead" id="lead"></p></div><nav id="nav" aria-label="Workshop sections"></nav>
+<section id="map">
+<div class="grid">
+<div class="box"><div class="cap" id="axis"></div><div class="matrix" id="mx"></div><small id="mxnote"></small></div>
+<div class="brief" id="chosen" aria-live="polite"></div></div>
+<div id="principles" class="three"></div>
+</section>
+<section id="sim" hidden>
+<div class="grid">
+<div class="box"><div id="batch"></div><div class="buttons" id="presets"></div><div class="fieldset" id="nums"></div><p class="note" id="sum"></p><hr><div id="roleTest" style="margin-bottom:18px"></div><h3 id="evTitle"></h3><div id="checks"></div><div class="pill" id="guard"></div></div>
+<div class="brief"><div aria-live="polite" id="decision"></div><ul class="awards" id="levels"></ul><div id="next"></div></div>
+</div></section>
+<section id="brief" hidden><div class="grid">
+<div class="box" id="inputs"><h2 id="write"></h2><p class="note" id="tip"></p><div id="form"></div><div class="buttons"><button class="main" id="save"></button><button id="print"></button></div><div role="status" id="saved"></div></div>
+<div class="brief"><p class="cap noprint" id="preview"></p><pre id="sheet" tabindex="0"></pre></div>
+</div></section>
+<details class="reading" id="story"><summary>Field Note 05 · Who made the next shift better?</summary><article><p><strong>MagiLamp Governance · Field Note 05 · 26 December 2026</strong><br />
+By Juliano Kimura · A proposal for a 30-day company pilot</p>
+<p>A clerk pauses an order. On the screen, the bakery’s AI assistant has prepared a second pickup ticket. The clerk remembers handing over the first bag.</p>
+<p>The clerk checks the paper slip, finds the duplicate and calls a developer. By the end of the shift, the clerk has processed fewer orders per hour.</p>
+<p><strong>Would your company reward that person?</strong></p>
+<p>In this fictional bakery, the developer adds a check. A colleague on the evening shift switches to another AI assistant and replays the same request after a connection failure. The new assistant finds the earlier pickup and asks a person to check before releasing anything.</p>
+<p>One person spotted the problem. A second built the fix. A third showed that the fix could survive a change of tools. The customer received one order. Count that outcome once and give all three people credit for the part they played.</p>
+<h2>Who gets to change the work?</h2>
+<p>I want the person who handles the orders to have time, permission and a reason to improve the way the bakery works. If I measure only how fast that person clears a queue, I give them a reason to let the next shift deal with the mess.</p>
+<p>Here is how I would start. Ask every shift the same question.</p>
+<blockquote>
+<p>After a connection drops, how can we tell whether an order has already left the bakery?</p>
+</blockquote>
+<p>Give everyone the same invented cases and paid time to try an idea. A packer might draw a better handoff slip. A developer might suggest a lookup. A new colleague might find a case that breaks both. That is crowdsourcing in a form a small business can try. Open innovation can include outside contributors too, once the company agrees on what it can share, how others may use the work and how it will recognize and compensate them.</p>
+<h2>Two committees meet on one problem</h2>
+<p>The <strong>vertical committee</strong> brings together people responsible for a business outcome. Operations decides what counts as a successful pickup. A duplicate release fails the test. So does holding a legitimate order past its deadline.</p>
+<p>The <strong>cross-functional committee</strong> brings peers from several areas together around one question. Quality &amp; Risk asks whether the check also works on the evening shift, what it costs the packers and what happens when the assistant changes. Sales can borrow the idea to check whether a quote has already gone out. Sales sets its own test.</p>
+<p>Decisions stay close to the work. People can challenge an idea across departments, and each area decides whether to use it. Serving on both committees gives a person no extra authority.</p>
+<p>In MagiLamp, a human <strong>Master</strong> defines success and decides which tools each <strong>Genie</strong>, the AI assistant, may use. Name the Master who can revoke that permission for each tool. Anyone can pause a trial. The person choosing a tool must explain what it can read, what it costs, how they check its output and how to finish the job by hand. The company provides approved choices and support.</p>
+<p>The habit of speaking up belongs to <strong>Culture &amp; Behavior</strong>. The limits on what the assistant can reach belong to <strong>Bridge &amp; Connectors</strong>. Save the test, the reason for the pause and the person responsible in the <strong>Knowledge Base</strong>. The next shift needs those facts even if it chooses a different Genie.</p>
+<h2>Follow the hours into the next department</h2>
+<p>In <a target="_blank" rel="noopener noreferrer" href="https://github.com/MagiLamp/.github/blob/main/field-notes/magilamp-tokenomics.md">MagiLamp Tokenomics</a>, two customers named Ana order different quantities of bread. Use that example for a second test. Suppose the bakery usually gets 80 of 100 orders right on time. Two new approaches each get 90 right and save ten hours at the counter.</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fictional trial</th>
+<th style="text-align: right;">Extra work elsewhere</th>
+<th style="text-align: right;">Time saved across the bakery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First approach</td>
+<td style="text-align: right;">12 hours</td>
+<td style="text-align: right;">−2 hours</td>
+</tr>
+<tr>
+<td>Second approach</td>
+<td style="text-align: right;">4 hours</td>
+<td style="text-align: right;">+6 hours</td>
+</tr>
+</tbody>
+</table></div>
+<p>I would send the first approach back for revision and recognize the colleague who showed where it failed. I would ask another shift to repeat the second approach without help. The first useful contribution may be the test that stops an expensive mistake.</p>
+<h2>What should people earn?</h2>
+<p>My proposal is to give people protected, paid time to learn and run another experiment. A colleague who can reproduce a useful contribution provides the first piece of evidence. A whole team using it successfully provides stronger evidence. Another department repeating the benefit, then keeping it through a change of people or tools, tells us more.</p>
+<p>The <a href="#pilot">pilot guide</a> proposes two, four, eight or twelve hours per contributor. A person on their first assignment can qualify for the highest level. Review each contribution independently, include the people who taught or maintained the practice and leave room for an appeal. An award changes no permissions.</p>
+<p>Those hours need a budget. Two four-hour awards would use eight hours against six hours recovered in the second trial. The first batch alone leaves a two-hour shortfall. A second batch can tell us whether the savings recur and whether people actually get to use the time they earned.</p>
+<h2>What could the bakery offer tomorrow?</h2>
+<p>If the extra capacity holds, the team could try taking same-day orders from schools. That changes what the business can sell. It also changes whose judgment matters when the bakery makes a promise to a customer.</p>
+<p>That is the cultural change I want to test with AI. Give people a say in how they work, hold them responsible for the tools they choose and reward the work that makes their colleagues more capable.</p>
+<p><strong>The better we make each other, the better we become.</strong></p>
+<p><a href="#workshop">Open the governance workshop</a> and choose <strong>Double pickup</strong>. Try the rewards exercise with the two Anas, then write a mission for your own team using fictional details. Whose contribution would an individual speed target have missed?</p>
+<p><em>The examples are fictional. The pilot has yet to run. The proposed rewards are for discussion. The project’s own governance and existing proposals remain unchanged.</em></p>
+<a class="back" href="#workshop">↑ Back to the workshop</a></article></details>
+<details class="reading" id="pilot"><summary>The 30-day pilot guide</summary><article><p><strong>MagiLamp · A 30-day company pilot for AI committees and shared rewards</strong></p>
+<p>Working proposal based on Juliano Kimura’s concept · 26 December 2026 · For discussion</p>
+<p>In a fictional batch, the service team saves ten hours processing orders. The packing team spends twelve extra hours sorting out those orders. A colleague on the evening shift finds the flaw and writes a test that anyone can repeat. Who should get time to develop the next idea?</p>
+<p>This pilot asks whether giving people room to experiment and rewarding improvements others can use will improve the whole service. All cases, figures, roles and rewards below are proposals or illustrations. The pilot has yet to run.</p>
+<p><a href="#story">Read Field Note 05</a> · <a href="#workshop">Open the interactive workshop</a></p>
+<h2>Two kinds of committee, one short assignment</h2>
+<p>A <strong>vertical committee</strong> brings together people responsible for an outcome in one business area. Include someone who does the work and someone affected downstream. Name the human who can accept the result locally.</p>
+<p>A <strong>cross-functional committee</strong> draws peers from several areas to study a shared problem. It challenges assumptions, checks consequences across teams and makes useful practices easy to repeat. Name the human responsible for the test and its limits. Each receiving area decides whether to try the practice.</p>
+<p>Read down a column for a business responsibility and across a row for a question colleagues can study together. Choose one intersection to start. The nine cells are possible assignments.</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shared question</th>
+<th>Customer Service</th>
+<th>Operations</th>
+<th>Sales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quality &amp; Risk</strong></td>
+<td>Distinguish customers with the same name</td>
+<td>Prevent a duplicate pickup</td>
+<td>Check the intended recipient of a quote</td>
+</tr>
+<tr>
+<td><strong>Tools &amp; Data</strong></td>
+<td>Limit what the assistant can read</td>
+<td>Keep pickup records when replacing a scanner</td>
+<td>Draft with only the required customer fields</td>
+</tr>
+<tr>
+<td><strong>Learning &amp; Reuse</strong></td>
+<td>Train the next shift</td>
+<td>Teach a new operator to verify quantities</td>
+<td>Adapt an identity check for quotations</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the bakery, Customer Service and Quality &amp; Risk borrow three people for 30 days. A service lead owns the acceptance rule. A packer reports rework. A quality reviewer tests ambiguous orders. An independent person outside the award pool reviews any disputed claims. Anyone can pause the trial. If the teams disagree, the reviewer records the objection and the service lead chooses revision or closure. A safety concern stays open until the person responsible for that safeguard clears it. The team disbands at expiry unless a named owner renews its mandate.</p>
+<h2>Freedom to choose, responsibility to explain</h2>
+<p>Separate a person’s mandate from the reach of their contribution. What may they do today? What has their work helped someone else do? An employee without a leadership role can earn the highest recognition. A sponsor can earn none.</p>
+<ul>
+<li><strong>Contribute.</strong> Any employee can propose a challenge, try an approved tool on invented cases in an isolated workspace, or submit a counterexample in writing. Provide access and paid trial time across shifts.</li>
+<li><strong>Lead a trial.</strong> A named person coordinates a test within agreed data, cost and time limits. Record the tool version, permissions, failure modes, fallback and expiry. Demonstrate a safe stop before enlarging the scope.</li>
+<li><strong>Steward a shared practice.</strong> A named maintainer teaches the method, accepts corrections and retires obsolete versions. Each new use of live information needs the relevant owner’s permission.</li>
+</ul>
+<p>Serving on two committees grants no extra authority. For each tool, name the human Master who can authorize or stop its use by a Genie. Anyone can pause a test. Only the responsible Master can authorize a restart once the relevant safeguard owner has cleared the concern.</p>
+<p>These assignments expire. People can hold different ones in different trials. The company supplies approved options, training and support. The person choosing a tool checks its output and reports failures. Nobody needs a personal subscription to participate.</p>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/magilamp">MagiLamp model</a> keeps two actors. Human <strong>Masters</strong> set the goal and retain reserved decisions. <strong>Genies</strong> can compare permitted records and draft questions. They cannot select winners, expand access or commit the business. <strong>Culture &amp; Behavior</strong> protects the packer’s right to challenge a shortcut. <strong>Bridge &amp; Connectors</strong> restrict the assistant to the test records. The <strong>Knowledge Base</strong> holds the evidence a replacement will need.</p>
+<h2>Invite more solutions than one team can imagine</h2>
+<p>Open a written challenge to every shift. “Two customers share a name. How could we ask one useful question before committing an order?” Share the fictional cases, deadline, evaluation rule and recognition terms together. Accept a sketch, a procedure, a tool or a failing example. Compare submissions without names where practical. Invite peers to combine compatible ideas and credit the original authors.</p>
+<p>An outside specialist may join only after a designated owner approves a separate brief, permitted materials, reuse terms, credit and compensation. Use invented examples. Keep internal records and live systems private. Return reasons to contributors, including those whose ideas were set aside.</p>
+<h2>The bakery test</h2>
+<p>Borrow the two customers called Ana from <a target="_blank" rel="noopener noreferrer" href="https://github.com/MagiLamp/.github/blob/main/field-notes/magilamp-tokenomics.md">MagiLamp Tokenomics</a>. Create a fresh set of 100 synthetic orders. Keep expected answers separate from the Genie. Include a café ordering 20 rolls, a school ordering 200 and a request with no reliable customer identifier. The last case must pause for clarification. A safe pause is recorded separately from a completed order.</p>
+<p>Replay the same cases under the same deadline, permissions and staffing assumptions. Count each order once when a human confirms the right customer, quantity and pickup time by the deadline. For this exercise require more accepted orders, positive net hours and no breach of a mandatory safeguard. Retain the unresolved cases.</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fictional batch</th>
+<th style="text-align: right;">Accepted on time</th>
+<th style="text-align: right;">Hours saved in service</th>
+<th style="text-align: right;">Extra hours elsewhere</th>
+<th style="text-align: right;">Net hours saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current practice</td>
+<td style="text-align: right;">80 of 100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Trial 1</td>
+<td style="text-align: right;">90 of 100</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">−2</td>
+</tr>
+<tr>
+<td>Trial 2</td>
+<td style="text-align: right;">90 of 100</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">+6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Count implementation, checks, retries and rework once across all shifts. Subtract added hours from saved hours. Record purchasing costs and protected learning time separately when evaluating the economics. Six hours of operating capacity alone cannot establish profitability. For example, two four-hour awards would use eight hours. With no other changes, the first batch would still cost the company two hours. Check the next batch before assuming the gain recurs.</p>
+<p>Reject the first workflow. Consider the evening colleague’s reproducible failure test separately. In the second trial the Genie asks which customer is intended before drafting a ticket. A different service shift repeats the gain under the same safeguards. That supports Silver. Operations could next test the principle on duplicate dispatches with its own baseline. A demonstration by the original author would leave Gold unproven.</p>
+<h2>Reward the people who made reuse possible</h2>
+<p>Reserve capacity before opening the challenge. The suggested reward is protected paid time for learning or a self-directed experiment, additional to normal pay and time needed to do the work. For each contributor, review the evidence and grant only the highest level earned in a 30-day cycle. Two Silver contributors receive four hours each. An individual earning Bronze and Silver receives four hours total.</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Recognition</th>
+<th>Evidence for the contribution</th>
+<th style="text-align: right;">Protected time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bronze</td>
+<td>A peer reproduces something useful, including a test that exposes a failure.</td>
+<td style="text-align: right;">2 hours</td>
+</tr>
+<tr>
+<td>Silver</td>
+<td>The local team reuses it and verifies a net benefit with safeguards intact.</td>
+<td style="text-align: right;">4 hours</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>A second business area independently reproduces a net benefit under its own agreed conditions.</td>
+<td style="text-align: right;">8 hours</td>
+</tr>
+<tr>
+<td>Diamond</td>
+<td>Gold holds across two cycles and survives a change of tool or maintainer.</td>
+<td style="text-align: right;">12 hours</td>
+</tr>
+</tbody>
+</table></div>
+<p>Give credit to the people who found a problem, built a fix, challenged it, verified it independently, taught it or kept it working. Count a corrected order once across the whole team. A lower speed score for the clerk who caught a duplicate does not cancel their contribution. An additional reviewer outside the award pool must decide any claim involving the verifier. Link each claim to an artifact and a beneficiary’s account. Group duplicate claims. Attendance, popularity and message counts earn no award. Recognition grants no access, decision rights or transferable asset.</p>
+<p>An affected peer and an independent reviewer check the claims. Rotate reviewers and replace anyone with a material interest. Record reasons and dissent. Keep a disputed award pending. Allow a contributor to appeal within five working days to an uninvolved reviewer. Check which shifts had time to contribute and whether recipients could actually use their hours.</p>
+<h2>Run one cycle</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Days</th>
+<th>Work and decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>Name owners, reserve time, document the baseline and agree on the stop rule.</td>
+</tr>
+<tr>
+<td>6–12</td>
+<td>Collect ideas across shifts. Select contrasting approaches and a failure test.</td>
+</tr>
+<tr>
+<td>13–20</td>
+<td>Run the comparison. Ask the receiving team to count extra work.</td>
+</tr>
+<tr>
+<td>21–27</td>
+<td>Have a second shift repeat it without coaching. Invite another area to design its own test.</td>
+</tr>
+<tr>
+<td>28–30</td>
+<td>Record results, objections and provisional awards. Renew, revise or close. Keep the appeal route open.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Stop immediately for an unauthorized disclosure or action. Disable the trial connector, restore manual checks and preserve a restricted incident record. If the gain disappears on repetition, withdraw the improvement claim. On closure, revoke temporary access, mark superseded instructions and name a custodian for the surviving test.</p>
+<p>For each cycle, record how many eligible shifts submitted an idea, the proportion of distinct requests accepted on time, total hours across teams and the number of improvements independently reused. Compare like batches with the previous cycle. If none exists, establish a baseline first. If more people take part yet outcomes stall, revisit the incentives. Ask workers what the recovered time should fund. A bakery might test a same-day school order service before promising it to customers. A second cycle could compare demand, delivery reliability and margin after review and reward costs.</p>
+<h2>Copy this into the Knowledge Base</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Complete before closing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mission</td>
+<td>Area × shared question · accountable person · affected team · expiry in UTC</td>
+</tr>
+<tr>
+<td>Agreement</td>
+<td>Baseline · success threshold · budget · allowed tools and data · reserved human decision</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Version · cases · accepted and unresolved work · time by team · failures · recovery</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>Independent user · repeat result · tool or maintainer changed · remaining uncertainty</td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td>Contributor and evidence · beneficiary · conflicts · reviewer · time granted and used</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>Rationale · objections · appeal contact and deadline · owner · next review or retirement</td>
+</tr>
+</tbody>
+</table></div>
+<p>This proposed company experiment leaves MagiLamp’s project governance unchanged. <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/magilamp/README/discussions">Discuss a change to the framework</a> separately. Use fictional examples only.</p>
+<a class="back" href="#workshop">↑ Back to the workshop</a></article></details>
+</main>
+<footer><p id="foot"></p><a href="https://huggingface.co/magilamp" target="_blank" rel="noopener">MagiLamp</a> · Flame artwork only · <a href="https://huggingface.co/datasets/magilamp/brand-assets" target="_blank" rel="noopener">© 2026 MagiLamp</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let tab=0,selected=0,mandate=0,proofOnly=false;
+const tr=s=>s, tx=(id,s)=>$(id).textContent=tr(s);
+const cols=['Service','Operations','Sales'];
+const rows=['Quality & risk','Tools & data','Learning & reuse'];
+const missions=[
+['Two Anas','Which Ana placed the order?','Confirm customer, quantity and pickup time by the deadline.','With no identifier, the Genie drafts a question. The clerk confirms before committing.','Replay two customers with the same name on a different shift. Count corrections in dispatch.'],
+['Double pickup','Has the order left?','Avoid a second release without delaying a valid pickup.','The Genie may check a reference. Only the dispatcher releases the order.','Replay a request after an outage. Check for duplicates and false holds.'],
+['Wrong recipient','Did the quote reach the right person?','Check the recipient before approving the draft.','The Genie flags conflicts. Only the sales rep may approve sending.','Swap two customers with identical names. Ambiguity must pause delivery.'],
+['Minimal lookup','What is enough to confirm?','Serve the customer with the smallest permitted data set.','The Genie checks only a test code. The data owner sets permission.','Withdraw permission. A second tool must stop at the same boundary.'],
+['New scanner','How can we check without our usual scanner?','Keep a single reference for each pickup.','The Genie reconciles available scans. A person checks the manual record.','Disconnect the mock scanner. A peer recovers the queue without creating a duplicate.'],
+['Private draft','Can we prepare a quote with minimal data?','Draft one proposal while keeping other customer records private.','The Genie uses an isolated sample template. A person checks recipient and price.','A peer checks for other customer details and verifies the price list version.'],
+['Shift change','Can another shift decide on its own?','Let a peer identify unclear orders independently.','The Genie organizes the guide. The colleague decides when to seek clarification.','Hand over only the guide. Count correct results, questions handled and elapsed time.'],
+['New operator','Who checks the next batch?','Hand over quantity checks safely.','The Genie suggests a checklist. The operator verifies quantities and exceptions.','Include a partial box. A new operator should spot the missing items before dispatch.'],
+['New quote','Does the lesson carry over to quotes?','Reuse identity checks while preserving quote quality.','The Genie prepares options. The sales lead retains pricing approval.','Compare against the sales baseline with a different Genie. Count service rework too.']];
+const numlabs=['Accepted before · of 100','Accepted in trial · of 100','Hours saved','Hours added across teams'];
+const flags=['Data, spending and permission limits were met.','A peer reproduced a useful contribution traced to this person.','Another local shift confirmed a net gain from this contribution.','A second area independently demonstrated a net gain.','The gain in both areas held over two cycles, including a change of tool or maintainer.','There is an unresolved conflict of interest or objection.'];
+const tiers=['No tier','Bronze','Silver','Gold','Diamond'],times=[0,2,4,8,12];
+let nums=['80','90','10','4'],checked=[true,true,true,false,false,false];
+const fields=[
+['Team challenge','What does someone want to improve, and for whom?'],
+['Mandate and expiry','Owner, affected team, independent reviewer and expiry in UTC.'],
+['Acceptance rule','Batch, baseline, target, deadline, total effort and error limit.'],
+['Freedom and limits','Tool and version, permitted data, cost, human Master who can authorize or stop each Genie’s tool use, manual fallback.'],
+['Open challenge','Shifts, entry formats, time, criteria and terms for external participation.'],
+['Team evidence','Outcome, rework, failures, who repeated the test and what changed after a swap.'],
+['Credit and recognition','Each role, evidence, beneficiary, proposed tier, time reserved and used.'],
+['Decision and review','Revise, close or renew. Reasons, objections, appeal route, date and maintainer.']];
+const worksheets=missions.map(()=>Array(fields.length).fill(''));
+let values=worksheets[0];
+
+function nav(i,go=false){
+ tab=i;
+ ['map','sim','brief'].forEach((id,k)=>{$(id).hidden=i!==k;$('nav').children[k].setAttribute('aria-pressed',String(k===i))});
+ $('title').innerHTML=['Who made the next shift <i>better?</i>','An improvement <i>for whom?</i>','The mission <i>agreement</i>'][i];
+ $('lead').textContent=['Choose one of nine missions for a 30-day pilot. Start with Double pickup, then try the separate bakery example under Rewards.','Try the fictional bakery case with two customers called Ana. Change the effort downstream to test the result.','Start with your selected mission. The bakery simulation stays separate from your team record.'][i];
+ if(go){$('nav').children[i].focus();window.scrollTo(0,0)}
+}
+function pick(k){
+ selected=k;
+ values=worksheets[k];values.forEach((v,i)=>$('f'+i).value=v);
+ document.querySelectorAll('#mx button').forEach((b,j)=>b.setAttribute('aria-pressed',String(k===j)));
+ let m=missions[k],v=tr(cols[k%3]),q=tr(rows[Math.floor(k/3)]);
+ $('chosen').innerHTML='<div class="cap">'+v+' × '+q+'</div><h2>'+tr(m[1])+'</h2><dl>'+['Local outcome','Human decision and AI support','Cross-functional test'].map((l,i)=>'<dt>'+tr(l)+'</dt><dd>'+tr(m[i+2])+'</dd>').join('')+'</dl><button id="use">'+'Open mission sheet'+' ↗</button>';
+ $('use').onclick=()=>nav(2,true);
+ $('write').textContent=v+' × '+q;
+ $('tip').textContent=tr(m[1])+' '+'Use fictional roles and details. Each mission keeps its own entries until you leave the page. Download your sheet before closing.';
+ sheet();
+}
+function evidence(){
+ const parsed=nums.map(s=>Number(s.replace(',','.')));
+ let valid=nums.every((v,i)=>i<2?/^\d{1,3}$/.test(v)&&parsed[i]<=100:/^\d{1,6}([.,]\d{1,2})?$/.test(v));
+ if(!valid&&!checked[0])return {level:0,state:'invalid',msg:'Stop and restore manual checks. Resolve the risk before resuming. Also check your inputs.'};
+ if(!valid)return {level:0,msg:'Use whole counts from 0 to 100 and hours from 0 to 999999.99 with up to two decimals.',state:'invalid'};
+ const [before,after,saved,extra]=parsed;
+ const net=Math.round(saved*100)-Math.round(extra*100), count=after-before;
+ const [safe,peer,local,second,sustained,dispute]=checked;
+ let res={net:net/100,count,level:0,state:'pause'};
+ if(!safe)return {...res,msg:'Stop and restore manual checks. Record and resolve the risk before resuming.'};
+ if(dispute)return {...res,msg:'Leave the award pending and seek an independent review.'};
+ if(proofOnly)return {...res,level:peer?1:0,state:'ok',msg:peer?'A peer confirmed the failure in a controlled setting. Credit here goes to the preventive test. To go further, show prevention benefits in a new batch.':'Ask a colleague to reproduce the failure safely. Attribute the initial report.'};
+ if((sustained&&!second)||(second&&!local)||(local&&!peer))return {...res,msg:'Evidence from an earlier stage is missing. Check your selections before suggesting a tier.'};
+ if(count<=0||net<=0)return {...res,msg:'Revise the workflow. It needs more accepted orders and net time savings. A test exposing the flaw can be considered separately for Bronze.'};
+ const level=sustained?4:second?3:local?2:peer?1:0;
+ return {...res,state:'ok',level,msg:tr(['Local results improved. Have a peer reproduce the contribution for collective recognition.','A peer reproduced the contribution. Confirm the gain in a second local use.','The team repeated the improvement. Gold requires independent evidence in a second area.','Two areas showed a benefit. Check continuity after a change and across two cycles.','Reported evidence covers two areas, two cycles and one change. Check the records with a reviewer.'][level])}
+}
+function calc(){
+ let r=evidence(),f=n=>(n>0?'+':'')+n.toLocaleString('en-US',{maximumFractionDigits:2});
+ $('ch1').parentNode.lastChild.textContent=proofOnly?'A colleague reproduced this person’s finding in a separate safe test.':tr(flags[1]);
+ [2,3,4].forEach(i=>$('ch'+i).parentNode.hidden=proofOnly);
+ let head=r.state==='invalid'?'Check inputs':r.state==='pause'?'Review needed':tr(tiers[r.level])+(r.level?' · '+times[r.level]+' h':'');
+ $('decision').innerHTML='<div class="cap">'+(proofOnly?'Separate record · Prevention':'Practice · Workflow')+'</div>'+(r.state==='invalid'?'':'<div id="stats"><div><span>'+f(r.count)+'</span><small>'+'Change in accepted orders'+'</small></div><div><span>'+f(r.net)+' h</span><small>'+'Workflow · net hours'+'</small></div></div>')+'<h2>'+head+'</h2><p>'+r.msg+'</p>';
+ $('levels').innerHTML=tiers.slice(1).map((v,i)=>'<li class="'+(i+1===r.level?'here':'')+'"><b>'+tr(v)+'</b> '+tr(['Reproduction','Local reuse','Another area','Continuity'][i])+'<b>'+times[i+1]+' h</b></li>').join('');
+}
+function sheet(){
+ const m=missions[selected];
+ let rowsOut=['MagiLamp  /  '+'DISCUSSION SHEET',tr(cols[selected%3])+' × '+tr(rows[Math.floor(selected/3)]),tr(m[1]),'',tr(m[2]),tr(m[3]),tr(m[4]),''];
+ fields.forEach((a,i)=>rowsOut.push((i+1)+'. '+tr(a[0]),values[i].trim()||'['+tr(a[1])+']',''));
+ rowsOut.push('Check the gain across teams. Count each order once. Credit everyone who helped, including the person who found the problem. Committee seats confer no additional authority. Anyone can stop the trial. Keep appeals open for five working days.','Working proposal. This sheet grants no permissions or awards.');
+ $('sheet').textContent=rowsOut.join('\n');$('saved').textContent='';
+}
+function render(){
+ document.documentElement.lang='en';
+ tx('sub','AI governance workshop');
+ $('nav').innerHTML=['Committees','Rewards','Worksheet'].map((l,k)=>'<button><span>0'+(k+1)+'</span>'+tr(l)+'</button>').join('');
+ Array.from($('nav').children).forEach((b,i)=>b.onclick=()=>nav(i));
+ tx('axis','Columns · vertical committees    /    Rows · cross-functional');
+ $('mx').innerHTML='<div class="corner">'+'Missions'+'</div>'+cols.map(x=>'<div class="vertical">'+tr(x)+'</div>').join('')+rows.map((r,i)=>'<div>'+tr(r)+'</div>'+cols.map((col,j)=>'<button aria-label="'+tr(missions[i*3+j][0])+', '+tr(col)+', '+tr(r)+'">'+tr(missions[i*3+j][0])+'</button>').join('')).join('');
+ document.querySelectorAll('#mx button').forEach((b,i)=>b.onclick=()=>pick(i));
+ tx('mxnote','Start with one mission. The vertical committee owns the outcome. The cross-functional committee checks whether others can repeat it.');
+ $('principles').innerHTML=[
+ ['01  ·  Open challenge','Invite every shift. Accept sketches, prototypes and failure cases. Compare without names, then credit combined ideas. External participation requires permission and clear reuse and attribution terms.'],
+ ['02  ·  Freedom and limits','Name the human Master who authorizes or stops each AI assistant’s use of a tool. Anyone can pause a trial. Use invented data. Explain costs, limits, checks and how to continue by hand.'],
+ ['03  ·  Distributed decisions','A Genie is the AI assistant. Each area decides what to adopt. Serving on two committees gives no extra authority. Keep evidence and limits in the Knowledge Base.']
+ ].map(a=>'<div><h3>'+tr(a[0])+'</h3>'+tr(a[1])+'</div>').join('');
+ $('batch').innerHTML='<h2>'+'100 fictional orders'+'</h2><p>'+'Two customers share the name Ana. Count distinct orders with correct customer, quantity and pickup, confirmed on time by a person.'+'</p>';
+ $('presets').innerHTML=['Trial 1 · −2 h','Trial 2 · +6 h','Possible Gold'].map(l=>'<button>'+tr(l)+'</button>').join('');
+ Array.from($('presets').children).forEach((b,i)=>b.onclick=()=>{
+  proofOnly=false;$('proof').checked=false;nums=['80','90','10',i===0?'12':'4'];checked=[true,i>0,i>0,i===2,false,false];
+  nums.forEach((n,j)=>$('n'+j).value=n);checked.forEach((n,j)=>$('ch'+j).checked=n);calc()});
+ $('nums').innerHTML=numlabs.map((l,i)=>'<label>'+tr(l)+'<input type="text" autocomplete="off" maxlength="9" inputmode="'+(i<2?'numeric':'decimal')+'" id="n'+i+'"></label>').join('');
+ nums.forEach((n,i)=>{let el=$('n'+i);el.value=n;el.oninput=()=>{nums[i]=el.value.trim();calc()}});
+ tx('sum','Count setup, checks and corrections once. The balance measures operational effort. Evaluate costs and award hours separately.');
+ $('roleTest').innerHTML='<label>'+'What can this person do?'+'<select id="mandate">'+['Contribute','Lead the trial','Steward the practice'].map((x,i)=>'<option value="'+i+'">'+tr(x)+'</option>').join('')+'</select></label><p id="limit" class="note" style="margin-top:8px"></p><label class="check"><input type="checkbox" id="proof">'+'Review the test that exposed a flaw separately, without rewarding the workflow.'+'</label>';
+ const roleInfo=()=>{$('limit').textContent=tr(['Propose and try fictional cases in an approved sandbox.','Coordinate trials within existing permissions.','Teach, correct and recommend. Each area decides on adoption.'][mandate])};
+ $('mandate').value=mandate;roleInfo();$('mandate').onchange=()=>{mandate=Number($('mandate').value);roleInfo()};
+ $('proof').checked=proofOnly;$('proof').onchange=()=>{proofOnly=$('proof').checked;checked[1]=false;$('ch1').checked=false;[2,3,4].forEach(i=>{checked[i]=false;$('ch'+i).checked=false});calc()};
+ tx('evTitle','What evidence do you have?');
+ $('checks').innerHTML=flags.map((l,i)=>'<label class="check"><input type="checkbox" id="ch'+i+'">'+tr(l)+'</label>').join('');
+ checked.forEach((n,i)=>{let el=$('ch'+i);el.checked=n;el.onchange=()=>{checked[i]=el.checked;calc()}});
+ tx('guard','Count each order once. Share credit with those who found, built, tested or taught the fix. A beneficiary and an independent reviewer check each claim. Only the highest proposed tier per person in 30 days applies. Paid learning time grants no permissions.');
+ $('next').innerHTML='<p style="margin-top:22px">'+'Switch roles. The same evidence earns the same recognition. These hours are a proposal for the pilot.'+'</p><button id="go">'+'Prepare my worksheet'+' ↗</button>';
+ $('go').onclick=()=>nav(2,true);
+ $('form').innerHTML=fields.map((a,i)=>'<label>'+(i+1)+'. '+tr(a[0])+'<textarea rows="3" id="f'+i+'" maxlength="1500" placeholder="'+tr(a[1])+'"></textarea></label>').join('');
+ values.forEach((v,i)=>{let el=$('f'+i);el.value=v;el.oninput=()=>{values[i]=el.value;sheet()}});
+ tx('save','Download text sheet');tx('print','Print worksheet');tx('preview','Preview · no submission');tx('foot','MagiLamp Governance · Juliano Kimura · A proposed pilot with fictional examples. This workshop works offline. It sends no worksheet entries and makes no award decisions.');
+ pick(selected);calc();nav(tab);
+}
+
+$('print').onclick=()=>window.print();
+$('save').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+$('sheet').textContent],{type:'text/plain;charset=utf-8'}));
+ a.href=url;a.download='MagiLamp-Mission'+'-'+(selected+1)+'.txt';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ tx('saved','Download requested. If blocked, copy the preview.');
+};
+render();
+function openReading(){
+ const id=window.location?.hash?.slice(1);
+ if(id==='story'||id==='pilot'){$(id).open=true;$(id).scrollIntoView();}
+}
+window.addEventListener?.('hashchange',openReading);
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener?.('click',()=>{const dest=link.hash.slice(1);if(dest==='story'||dest==='pilot')$(dest).open=true;}));
+openReading();
+</script></body></html>
