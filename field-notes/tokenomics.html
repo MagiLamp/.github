@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MagiLamp Tokenomics · Cost per accepted order</title>
+<style>
+:root{--ink:#1c1834;--indigo:#2e27c9;--paper:#fcfaf3;--gold:#ffed91;--orchid:#daa8d2;--muted:#514e63;--line:#d5d1d4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:0 clamp(15px,4%,52px)}
+header,footer,.tools,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--ink);padding:18px 0 14px}
+.brand{font-size:23px;letter-spacing:-.04em;font-weight:800;gap:7px}
+.brand svg{width:37px;height:37px}
+.kicker,.meta{font-size:12px;font-weight:700;letter-spacing:.125em;text-transform:uppercase}
+.meta{text-align:right}
+.kicker{color:var(--indigo)}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.3vw,63px);margin:7px 0 11px}
+h1 i{color:var(--indigo)}
+h2{font-size:clamp(25px,2.5vw,32px)}
+.intro{display:grid;grid-template-columns:1fr 15%;align-items:center;gap:14px;margin:25px 0}
+.intro p:last-child{color:var(--muted);max-width:84ch}
+.art{width:100%;height:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(18px,3vw,42px);align-items:start;border-top:1px solid var(--ink);padding:24px 0}
+.tools{flex-wrap:wrap;margin:2px 0 15px;gap:8px}
+label{display:flex;align-items:center;gap:10px;font-weight:600}
+label input{max-width:92px}
+input,button{font:inherit;color:inherit}
+input{min-width:0;width:100%;border:1px solid #888499;background:white;padding:9px 10px;border-radius:5px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border:2px solid #a72612;background:#fff1e8;padding:8px 9px}
+button{padding:9px 2px;border:0;background:transparent;cursor:pointer;color:var(--indigo);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+:focus-visible{outline:3px solid #aa4900;outline-offset:3px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:16px}
+caption{text-align:left;color:var(--muted);font-size:14px;padding-bottom:11px}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+th:first-child{text-align:left;width:44%;padding-left:0;font-weight:600}
+thead th{border-bottom:1px solid var(--ink);font-size:15px}
+thead th:not(:first-child){text-align:center;border-radius:4px 4px 0 0}
+thead th:nth-child(2){background:var(--gold)}
+thead th:last-child{background:var(--orchid)}
+small,.fine,footer{font-size:14px;color:var(--muted);line-height:1.4}
+small{display:block;font-weight:400}
+tfoot td{font-weight:700}
+tfoot td,tfoot th{border-bottom:1px solid var(--ink)}
+.fine{margin-top:12px}
+.results{background:#efedf8;padding:clamp(18px,2vw,26px);border-top:4px solid var(--indigo)}
+.result{padding:15px 0 13px;border-bottom:1px solid #bab5ca}
+.row{flex-wrap:wrap;gap:5px}
+.cost{font:600 clamp(26px,3vw,34px)/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:-.035em;color:var(--indigo);overflow-wrap:anywhere}
+.cost[data-na]{font-size:18px}
+.key{display:inline-block;padding:3px 10px;font-size:15px;font-weight:700;background:var(--gold)}
+#b .key{background:var(--orchid)}
+.proof{margin:4px 0 8px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.track{height:8px;background:#d5d0df;border-radius:5px;overflow:hidden}
+.track div{height:100%;background:var(--indigo);width:0}
+#title{font-size:20px;line-height:1.27;font-weight:700;margin:16px 0 7px}
+#detail{font-size:15px}
+#errors{color:#912110;margin-top:10px;font-weight:600}
+#errors:empty{margin:0}
+details{padding:13px 0;border-top:1px solid var(--ink)}
+summary{font-weight:600;color:var(--indigo);cursor:pointer}
+details p{max-width:85ch;margin:10px 0}
+footer{flex-wrap:wrap;align-items:start;border-top:1px solid var(--line);gap:8px;padding:15px 0 25px;font-size:13px}
+a{color:var(--indigo);text-underline-offset:2px}
+@media(max-width:810px){main{max-width:660px}.grid{grid-template-columns:1fr;padding:15px 0 20px}.intro{margin:18px 0}.results{padding:17px}.art{display:none}.intro{grid-template-columns:1fr}.tools{margin-bottom:10px}}
+@media(max-width:490px){.brand{font-size:19px;gap:4px}.brand svg{width:29px;height:29px}.meta,.kicker{font-size:10px;letter-spacing:.09em}body{font-size:15px}header{padding:14px 0}.tools button{font-size:14px}label{gap:7px}label input{max-width:73px}th:first-child{width:39%}th,td{padding:7px 3px;font-size:14px}small{font-size:12px}input{padding:9px 5px;font-size:16px}input[aria-invalid=true]{padding:8px 4px}}
+@media print{body{background:#fff;font-size:13px}button{display:none}main{max-width:none;padding:0}.grid{grid-template-columns:1.2fr 1fr;gap:12px}input{border:0;padding:0}h1{font-size:35px}.results{padding:10px}th,td{font-size:13px;padding:6px 3px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-6.000 9.955 77.200 77.200" width="309" height="309" xmlns:c2pa="http://c2pa.org/manifest"><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M27.168 20.312 L32.600 29.727 L21.736 29.727Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M38.032 20.312 L43.463 29.727 L32.600 29.727Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M27.168 20.312 L38.032 20.312 L32.600 29.727Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M21.736 29.727 L27.168 39.141 L16.305 39.141Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M32.600 29.727 L38.032 39.141 L27.168 39.141Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M43.463 29.727 L48.895 39.141 L38.032 39.141Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M21.736 29.727 L32.600 29.727 L27.168 39.141Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M32.600 29.727 L43.463 29.727 L38.032 39.141Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M16.305 39.141 L21.737 48.555 L10.873 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M27.168 39.141 L32.600 48.555 L21.737 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M38.032 39.141 L43.464 48.555 L32.600 48.555Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M48.895 39.141 L54.327 48.555 L43.464 48.555Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M16.305 39.141 L27.168 39.141 L21.737 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M27.168 39.141 L38.032 39.141 L32.600 48.555Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M38.032 39.141 L48.895 39.141 L43.464 48.555Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M10.873 48.555 L16.305 57.969 L5.441 57.969Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M21.736 48.555 L27.168 57.969 L16.305 57.969Z"/><path fill="#fff3b0" stroke="#fff3b0" stroke-width=".2" stroke-linejoin="round" d="M32.600 48.555 L38.032 57.969 L27.168 57.969Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M43.463 48.555 L48.895 57.969 L38.032 57.969Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M54.327 48.555 L59.759 57.969 L48.895 57.969Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M10.873 48.555 L21.736 48.555 L16.305 57.969Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M21.736 48.555 L32.600 48.555 L27.168 57.969Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M32.600 48.555 L43.463 48.555 L38.032 57.969Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M43.463 48.555 L54.327 48.555 L48.895 57.969Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M5.441 57.969 L10.873 67.383 L0.010 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M16.305 57.969 L21.736 67.383 L10.873 67.383Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M27.168 57.969 L32.600 67.383 L21.736 67.383Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M38.032 57.969 L43.463 67.383 L32.600 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M48.895 57.969 L54.327 67.383 L43.463 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M59.759 57.969 L65.191 67.383 L54.327 67.383Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M5.441 57.969 L16.305 57.969 L10.873 67.383Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M16.305 57.969 L27.168 57.969 L21.736 67.383Z"/><path fill="#fff3b0" stroke="#fff3b0" stroke-width=".2" stroke-linejoin="round" d="M27.168 57.969 L38.032 57.969 L32.600 67.383Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M38.032 57.969 L48.895 57.969 L43.463 67.383Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M48.895 57.969 L59.759 57.969 L54.327 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M10.873 67.383 L16.305 76.797 L5.441 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M21.737 67.383 L27.168 76.797 L16.305 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M32.600 67.383 L38.032 76.797 L27.168 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M43.464 67.383 L48.895 76.797 L38.032 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M54.327 67.383 L59.759 76.797 L48.895 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M0.010 67.383 L10.873 67.383 L5.441 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M10.873 67.383 L21.737 67.383 L16.305 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M21.737 67.383 L32.600 67.383 L27.168 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M32.600 67.383 L43.464 67.383 L38.032 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M43.464 67.383 L54.327 67.383 L48.895 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M54.327 67.383 L65.191 67.383 L59.759 76.797Z"/></svg> MagiLamp</div><div class="meta">Field Note 04 &nbsp; / &nbsp; Sandbox</div></header>
+<section class="intro" aria-labelledby="heading">
+<div>
+<p class="kicker">MagiLamp Tokenomics &nbsp; · &nbsp; Fictional bakery</p>
+<h1 id="heading">What does one <i>accepted</i> order cost?</h1>
+<p>Two AI assistants process the same bakery orders. Each order counts once if the customer, quantity and pickup time are correct, a person approves it by the deadline and there is no duplicate.</p>
+</div>
+<svg class="art" viewBox="0 0 160 146" aria-hidden="true">
+<ellipse cx="81" cy="126" rx="67" ry="10" fill="#e7dced"/>
+<g stroke="#1c1834" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#daa8d2" d="M18 65L100 76L137 55L137 116L100 135L18 122Z"/>
+<path fill="#fff" d="M24 73L8 29Q3 10 17 8Q33 3 40 24L58 72L41 84Z"/>
+<path fill="#ffed91" d="M49 78L35 27Q29 6 50 6Q64 6 66 28L77 68L58 88Z"/>
+<path fill="#fff" d="M70 73L66 36Q66 16 83 17Q100 19 94 43L91 71Z"/>
+<path fill="#f5bf68" d="M15 30L27 22M21 47L33 39M41 31L57 20M46 50L62 39M74 40L88 33M74 55L87 48"/>
+<path fill="#fff" d="M77 78L93 12L150 24L132 106L116 96L105 99Z"/>
+<path fill="none" d="M101 28L134 35M98 40L121 45M96 52L130 59"/>
+<path fill="#ffed91" d="M18 65L100 76V135L18 122Z"/>
+<path fill="#fff" d="M18 65L100 76L88 97L6 85Z"/>
+<path fill="#daa8d2" d="M100 76L137 55L152 69L115 91Z"/>
+<path fill="none" d="M43 106L56 116L73 101" stroke="#2e27c9" stroke-width="4"/>
+</g></svg>
+</section>
+<noscript>Enable JavaScript to try different values. For the example below, Route A costs $24 ÷ 60 = $0.40 per accepted order. Route B costs $27 ÷ 90 = $0.30.</noscript>
+<div class="grid">
+<section aria-label="Batch inputs">
+<div class="tools"><label for="total">Unique orders <input id="total" type="text" inputmode="numeric" value="100" autocomplete="off" aria-describedby="errors"></label>
+<button id="reset" type="button">Reset example</button></div>
+<table>
+<caption>Enter the totals for each batch in US dollars. Include failed attempts and retries in the costs.</caption>
+<thead><tr><th scope="col">Batch figures</th><th scope="col">Route A</th><th scope="col">Route B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Service bill<small>All billed attempts</small></th>
+<td><input id="aBill" inputmode="decimal" value="10.00" aria-label="Route A service bill in USD" aria-describedby="errors"></td>
+<td><input id="bBill" inputmode="decimal" value="18.00" aria-label="Route B service bill in USD" aria-describedby="errors"></td></tr>
+<tr><th scope="row">Human review<small>Time × hourly rate</small></th>
+<td><input id="aReview" inputmode="decimal" value="14.00" aria-label="Route A human review in USD" aria-describedby="errors"></td>
+<td><input id="bReview" inputmode="decimal" value="9.00" aria-label="Route B human review in USD" aria-describedby="errors"></td></tr>
+<tr><th scope="row">Other costs<small>Checks, transfers, fees</small></th>
+<td><input id="aOther" inputmode="decimal" value="0.00" aria-label="Route A other costs in USD" aria-describedby="errors"></td>
+<td><input id="bOther" inputmode="decimal" value="0.00" aria-label="Route B other costs in USD" aria-describedby="errors"></td></tr>
+<tr><th scope="row">Accepted orders<small>Count each only once</small></th>
+<td><input id="aCount" inputmode="numeric" value="60" aria-label="Route A accepted orders" aria-describedby="errors"></td>
+<td><input id="bCount" inputmode="numeric" value="90" aria-label="Route B accepted orders" aria-describedby="errors"></td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total cost</th><td id="aTotal"></td><td id="bTotal"></td></tr></tfoot>
+</table>
+<p id="errors" role="alert"></p>
+<p class="fine">Use the actual bill when available. Different models can count the same text differently. A token count alone cannot tell you what a successful order cost.</p>
+</section>
+<section class="results" aria-label="Comparison" aria-live="polite" aria-atomic="true">
+<h2>Cost per accepted order</h2>
+<div class="result" id="a">
+<div class="row"><span class="key">Route A</span><span class="cost" id="aUnit"></span></div>
+<p id="aProof" class="proof"></p><div class="track" aria-hidden="true"><div id="aBar"></div></div></div>
+<div class="result" id="b">
+<div class="row"><span class="key">Route B</span><span class="cost" id="bUnit"></span></div>
+<p id="bProof" class="proof"></p><div class="track" aria-hidden="true"><div id="bBar"></div></div></div>
+<p id="title"></p>
+<p id="detail"></p>
+</section>
+</div>
+<details>
+<summary>How to compare two routes fairly</summary>
+<p>In MagiLamp, people called <strong>Masters</strong> define success. Their AI assistants, the <strong>Genies</strong>, can change. Keep the same orders, deadline, permissions and review rules. Save the rules and evidence in the Knowledge Base so another person can repeat the test.</p>
+<p><strong>Cost per accepted order</strong> = (service bill + human review + other costs) ÷ unique accepted orders. Count each cost once. Coverage is the share of all orders accepted. A low unit cost can still leave many customers waiting. If a route breaches a required safeguard, stop and review it regardless of cost.</p>
+<p><strong>Try it.</strong> Reset the example and reduce Route B’s accepted orders from 90 to 67. What happens at 68? Now set Route A’s accepted orders to zero. Which costs remain?</p>
+<p>These fictional figures describe a single batch. They establish neither market prices nor expected model performance. Unit costs are rounded for display. Comparisons use the unrounded ratios.</p>
+</details>
+<footer><p>Offline exercise · No data sent, no orders placed and no payments made.<br>MagiLamp concept by Juliano Kimura · 26 December 2026</p>
+<p>Flame © 2026 <a href="https://huggingface.co/datasets/magilamp/brand-assets" rel="noreferrer">MagiLamp</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> · resized</p></footer>
+</main>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const write = (id, text) => { el(id).textContent = text }
+const usd = (cents, digits = 2) => (cents / 100).toLocaleString('en-US', {style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:digits})
+const quantity = n => n.toLocaleString('en-US')
+const orders = n => quantity(n) + (n === 1 ? ' order' : ' orders')
+function percent(p) {
+  if (p > 0 && p < 0.001) return '<0.1%'
+  if (p < 1 && p > 0.999) return '>99.9%'
+  return (100 * p).toLocaleString('en-US', {maximumFractionDigits:1}) + '%'
+}
+// Keep whole cents and bounded integer counts for exact comparisons.
+function read(id, max) {
+  const input = el(id)
+  const s = input.value.trim().replace(',', '.')
+  const isCount = input.inputMode === 'numeric'
+  const valid = isCount ? /^\d+$/.test(s) && +s >= (id === 'total' ? 1 : 0) && +s <= max :
+    /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s) && +s < 1000000
+  input.setAttribute('aria-invalid', String(!valid))
+  if (!valid) return null
+  return isCount ? +s : Math.round(+s * 100)
+}
+function route(key, total, errors) {
+  const name = 'Route ' + key.toUpperCase()
+  const amounts = ['Bill','Review','Other'].map(field => read(key + field))
+  const count = read(key + 'Count', total ?? 1000000)
+  const cost = amounts.includes(null) ? null : amounts.reduce((sum, n) => sum + n, 0)
+  if (cost === null) errors.push(name + ' costs must be between $0 and $999999.99. Use up to two decimals without thousands separators.')
+  if (count === null) errors.push(name + ' needs a whole number of accepted orders from 0 to ' + quantity(total ?? 1000000) + '.')
+  write(key + 'Total', cost === null ? '…' : usd(cost))
+  const valid = total !== null && cost !== null && count !== null
+  const unit = valid && count ? cost / count : null
+  const coverage = count !== null && total !== null ? count / total : null
+  write(key + 'Unit', valid ? count ? usd(unit, unit < 1 ? 8 : 4) : 'Undefined' : 'Check inputs')
+  el(key + 'Unit').toggleAttribute('data-na', unit === null)
+  write(key + 'Proof', coverage === null ? 'Coverage unavailable' :
+    quantity(count) + ' of ' + orders(total) + ' accepted · ' + percent(coverage) + ' coverage')
+  el(key + 'Bar').style.width = (coverage ?? 0) * 100 + '%'
+  return {name, cost, count}
+}
+function explain(a,b,total) {
+  if (!a.count || !b.count) return ['No unit cost with zero accepted orders.', 'The batch still carries its full cost. Check the failed orders before comparing the two routes.']
+  const delta = a.cost * b.count - b.cost * a.count
+  if (!delta) return ['Both routes cost the same per accepted order.', 'Compare coverage and total spending. How many orders still need attention?']
+  const [lower,higher] = delta < 0 ? [a,b] : [b,a]
+  const gap = Math.abs(delta) / (higher.cost * lower.count)
+  const headline = lower.name + ' costs ' + percent(gap) + ' less per accepted order.'
+  if (!lower.cost) return [headline, lower.name + ' has no recorded costs. Check for missing costs before using this comparison.']
+  const needed = Math.ceil(higher.cost * lower.count / lower.cost)
+  const threshold = needed > total ?
+    'Even accepting every order would leave ' + higher.name + ' above that unit cost at its current total.' :
+    'At the same batch cost of ' + usd(higher.cost) + ', ' + higher.name + ' would need at least ' + orders(needed) + ' accepted to match or beat ' + lower.name + '.'
+  const tradeoff = lower.count < higher.count ? 'The lower unit cost also leaves more orders unresolved. ' :
+    lower.cost > higher.cost ? lower.name + ' costs more in total but covers more orders. ' : ''
+  return [headline,tradeoff + threshold]
+}
+function render() {
+  const errors = []
+  const total = read('total',1000000)
+  if (total === null) errors.push('Use a whole number of unique orders between 1 and 1,000,000.')
+  const a = route('a',total,errors)
+  const b = route('b',total,errors)
+  write('errors',errors.join(' '))
+  const [title,detail] = errors.length ? ['Comparison paused.', 'Correct the marked values to resume.'] : explain(a,b,total)
+  write('title',title)
+  write('detail',detail)
+}
+const inputs = document.querySelectorAll('input')
+for (const input of inputs) input.addEventListener('input', render)
+el('reset').addEventListener('click', () => {
+  for (const input of inputs) input.value = input.defaultValue
+  render()
+})
+render()
+</script>
+</body>
+</html>

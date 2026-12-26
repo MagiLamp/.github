@@ -8,6 +8,16 @@ MagiLamp is an open-source framework by Juliano Kimura (JK). It helps people and
 
 Imagine a workshop moves from 14:00 to 16:00 UTC. If the calendar goes offline, can a different assistant find the correction, cite its source and leave the announcement for the organizer to approve?
 
+## MagiLamp Tokenomics
+
+**Field Note 04 · 26 December 2026**
+
+Two customers called Ana buy 20 and 200 rolls. Which AI assistant costs less, the one that guesses or the one that asks a question?
+
+Compare the cost per accepted order, check nine short requests across three tokenizers and explore when a spare computer could earn its keep. This research proposal separates model usage, business outcomes and possible operator rewards. The exercise uses fictional orders and makes no payments.
+
+[Read Field Note 04](https://github.com/MagiLamp/.github/blob/main/field-notes/magilamp-tokenomics.md) · [Try the calculator](https://huggingface.co/spaces/magilamp/tokenomics) · [Check the research](https://github.com/MagiLamp/.github/blob/main/field-notes/tokenomics-method.md)
+
 ## The printer test
 
 **Field Note 03 · 25 December 2026**

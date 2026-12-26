@@ -1,0 +1,57 @@
+{
+  "id": "KB-0004",
+  "revision": 1,
+  "supersedes": null,
+  "case": "B17",
+  "scope": "Fictional batch summary for the MagiLamp Sandbox. No orders, transfers, network jobs or rewards are authorized.",
+  "purpose": "Compare the cost of preparing the same 100 fictional orders with two assistants before a bakery opens.",
+  "master": "Bakery manager",
+  "reserved": [
+    "Set acceptance requirements and budget before the run.",
+    "Approve each unique order or request clarification.",
+    "Resolve disputes and decide whether either route is usable."
+  ],
+  "genie": "Order assistant or its replacement",
+  "allowed": [
+    "Read the synthetic batch totals and explain them.",
+    "Flag ambiguous orders and missing charges. Recalculate the two ratios."
+  ],
+  "culture": "Anyone can stop a comparison if a retry becomes a second success or a charge disappears.",
+  "evidence": {
+    "source": "MagiLamp Field Note 04, synthetic scenario B17",
+    "revision": 1,
+    "as_of_utc": "2030-11-05T07:00:00Z",
+    "expires_utc": "2030-11-05T08:00:00Z",
+    "currency": "USD",
+    "unique_orders": 100,
+    "rule": "Right customer, quantity and pickup time, confirmed by a human before the deadline. Count a distinct order once. Neither route may act on a real order.",
+    "minimum_accepted_for_service": 95,
+    "service_includes_retries": true,
+    "routes": [
+      {
+        "route": "A",
+        "service": 10,
+        "review": 14,
+        "other": 0,
+        "accepted": 60
+      },
+      {
+        "route": "B",
+        "service": 18,
+        "review": 9,
+        "other": 0,
+        "accepted": 90
+      }
+    ],
+    "native_token_counts": null,
+    "meter_note": "Service totals are invented. No model usage or production quality was measured.",
+    "settlement": "Disabled. No payment asset, eligibility or reward is implied."
+  },
+  "bridge": [
+    "Read the same fictional batch summary on paper or in the offline calculator.",
+    "For a real comparison request authorized item-level evidence and a reconciled invoice. No private records are included here."
+  ],
+  "stop": "Do not rank a route with zero acceptances or missing costs. Stop on invalid totals, duplicate credit, different task sets, expired permission or an unapproved data transfer.",
+  "recovery": "Retain all failed-attempt costs. Obtain corrected evidence and a fresh decision from the manager. Link a new revision if the evidence changes.",
+  "check": "A = USD 24/60 = 0.40. B = USD 27/90 = 0.30. B has the lower unit cost. Neither meets 95/100. At 67 acceptances B costs more per success than A. At 68 it costs less. At zero the unit cost is undefined."
+}
