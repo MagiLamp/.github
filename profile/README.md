@@ -8,6 +8,14 @@ MagiLamp is an open-source framework by Juliano Kimura (JK). It helps people and
 
 Imagine a workshop moves from 14:00 to 16:00 UTC. If the calendar goes offline, can a different assistant find the correction, cite its source and leave the announcement for the organizer to approve?
 
+## What does a Master practice?
+
+**Field Note 06 · Juliano Kimura · 29 December 2026**
+
+“Did everybody understand?” Nobody asks a question. The facilitator feels relieved. What does that silence tell us about who can do the work tomorrow?
+
+[Read Field Note 06](https://github.com/MagiLamp/.github/blob/main/field-notes/what-does-a-master-practice.md) · [Try the two cases](https://huggingface.co/spaces/magilamp/master-practice)
+
 ## Who made the next shift better?
 
 **Field Note 05 · MagiLamp Governance · 26 December 2026**
