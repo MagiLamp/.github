@@ -8,6 +8,14 @@ MagiLamp is an open-source framework by Juliano Kimura (JK). It helps people and
 
 Imagine a workshop moves from 14:00 to 16:00 UTC. If the calendar goes offline, can a different assistant find the correction, cite its source and leave the announcement for the organizer to approve?
 
+## MagiLamp CEM
+
+**Field Note 07 · Collaborative Ecosystem Model · Juliano Kimura · 30 December 2026**
+
+The school received 120 rolls. The bakery closed the order. The cooperative that made the delivery possible still needs its six crates. What does each person get back?
+
+[Read Field Note 07](https://github.com/MagiLamp/.github/blob/main/field-notes/magilamp-cem.md) · [Check the three receipts](https://huggingface.co/spaces/magilamp/cem)
+
 ## What does a Master practice?
 
 **Field Note 06 · Juliano Kimura · 29 December 2026**
