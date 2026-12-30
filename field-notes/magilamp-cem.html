@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MagiLamp CEM | Collaborative Ecosystem Model</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{--ink:#211a39;--p:#80105e;--b:#2824c7;--y:#ffeb8b;--line:#d5cfca;background:#fcfaf4;color:var(--ink);scroll-padding-top:16px}
+body{margin:auto;max-width:1260px;padding:0 clamp(16px,5vw,78px);font:18px/1.56 Georgia,serif}nav,.bar,.buttons,.title,.sub{display:flex;align-items:center;justify-content:space-between;gap:16px}nav{padding:19px 0;border-bottom:1px solid var(--ink)}nav a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}.mark{display:flex;align-items:center;font:bold 22px/1.2 Arial,sans-serif;letter-spacing:-.045em;gap:6px}.mark svg{width:41px;height:41px}.tag,.minor,nav,.plain,footer,button,summary,th{font:600 14px/1.45 Arial,sans-serif}.tag{text-transform:uppercase;font-size:12px;letter-spacing:.13em}.minor{font-size:14px;font-weight:400;color:#585262}.plain{font-size:16px;font-weight:400;line-height:1.55}a{color:var(--b);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bf4800;outline-offset:4px}a:hover{color:var(--p)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{font-weight:400;line-height:1.04;text-wrap:balance}h1{font-size:clamp(48px,6.3vw,81px);letter-spacing:-.058em;margin:16px 0 21px}h1 em{color:var(--p)}h2{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.044em}h3{font-size:32px;letter-spacing:-.035em}
+header{display:grid;align-items:center;grid-template-columns:1.12fr 1fr;gap:5%;padding:46px 0}.intro{font-size:clamp(18px,1.75vw,23px);max-width:38em;line-height:1.41}.sub{justify-content:flex-start;flex-wrap:wrap;margin-top:24px}.sub a{font:600 15px/1.5 Arial,sans-serif}.go{background:var(--b);color:white;text-decoration:none;padding:12px 19px;border-radius:6px}.go:hover{background:var(--p);color:white}header .tag,article strong{color:var(--p)}figure svg{display:block;width:100%;height:auto}
+#test{border-top:2px solid;padding:30px 0 37px}.title{margin:0 0 14px;align-items:flex-start}.title h2{font-size:clamp(32px,3.4vw,45px)}.title .tag{background:var(--y);padding:7px 10px;white-space:nowrap}
+#test>.plain{max-width:860px}.workspace{display:grid;grid-template-columns:1fr 1.04fr;margin:25px 0 15px;gap:clamp(18px,4vw,44px)}.receipt,.vote{min-width:0}.receipt{padding:clamp(16px,3vw,28px);background:#f0edf9;border-radius:12px}.bar{align-items:baseline;flex-wrap:wrap}.buttons{gap:6px;margin:13px 0 18px;justify-content:flex-start}button,summary{cursor:pointer;transition:background .15s,color .15s}button{background:transparent;border:1px solid #92899c;color:inherit;padding:11px 12px;border-radius:6px;text-align:left}button:hover{background:white;border-color:var(--b)}.buttons button{flex:1;text-align:center;padding:9px 2px}.buttons button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.stub{background:white;border-top:3px solid var(--ink);padding:16px 18px 18px;border-radius:2px;box-shadow:0 3px 0 #dad4df}.stub .tag{font-size:11px}.stub h3{margin:7px 0 2px;font-size:28px}.crates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:14px 0}.crates b{padding:6px 0;border:1.5px solid var(--ink);border-top-width:5px;border-radius:3px;text-align:center;color:var(--ink);background:#fbf8ed;font:bold 18px/1.25 monospace}.stub .plain{font-size:15px;padding-top:12px;border-top:1px dashed #aba5b2}
+.vote h3{margin:8px 0 18px}.vote>button{display:block;width:100%;background:white;margin:8px 0;font-size:15px;padding:12px 15px}.vote>button:hover,.vote>button[aria-pressed=true]{background:#ebe9ff;color:#221dac;border-color:var(--b)}#feedback{font:15px/1.5 Arial,sans-serif;padding:14px 16px;background:#f1efe8;border-left:4px solid #b7adbd;margin:18px 0 0}#feedback.good{background:#e5f4eb;border-color:#28765a}#feedback.try{background:#fff4d8;border-color:#aa5627}.foot{margin-top:16px}.quiet{color:var(--b);border:0;padding:10px 0;text-decoration:underline;text-underline-offset:3px}.quiet:hover{color:var(--p);background:transparent}#next{background:var(--ink);color:white}#next:hover{background:var(--b)}#next[hidden]{display:none}details{padding:16px 0;border-block:1px solid var(--line)}summary{font-size:16px;color:var(--b)}details p{margin:12px 0 5px;max-width:820px}
+article{max-width:790px;margin:48px auto 60px;font-size:clamp(18px,1.8vw,21px);line-height:1.63}article h2{font-size:clamp(32px,3.7vw,46px);margin:42px 0 20px}article p,article li{margin-bottom:17px}article ul{padding-left:22px}article li::marker{color:var(--p)}article hr{border:0;border-top:1px solid var(--line);margin:32px 0 18px}article hr+p,footer{font:15px/1.55 Arial,sans-serif}table{border-spacing:0;background:#fff;font:16px/1.5 Arial,sans-serif;margin:15px 0 26px;width:100%}td,th{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{color:#fff;background:var(--ink)}td:first-child{width:43%}footer{border-top:1px solid var(--ink);padding:22px 0 40px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}footer a{color:inherit}footer span{max-width:550px}
+@media(max-width:800px){header{grid-template-columns:1fr;gap:18px;padding:29px 0}figure{width:100%;max-width:430px;margin:auto}.workspace{grid-template-columns:1fr}.title{display:block}.title .tag{display:inline-block;margin-top:12px}.title h2{font-size:36px}nav{font-size:13px}.mark{font-size:20px}.mark svg{width:32px;height:32px}.sub{margin-top:18px}.intro{max-width:600px}.stub{padding:14px}td,th{font-size:14px;padding:10px}.vote h3{font-size:28px}.tag{letter-spacing:.08em}article{margin-top:26px}}
+@media(max-width:430px){header .tag{font-size:11px}.bar{gap:8px}nav .minor{display:none}h1{font-size:48px}.sub{gap:12px}.sub a{font-size:14px}.go{padding:11px 14px}footer span{font-size:13px}article a{overflow-wrap:anywhere}}
+@media print{nav,.sub,button,details,.workspace,footer{display:none}body{padding:0;color:black}header{grid-template-columns:1fr 1fr}h1{font-size:42px}article{font-size:12pt;max-width:none;line-height:1.4;margin:0}article h2{font-size:23pt;break-after:avoid}td,th{color:black;background:white}tr,li{break-inside:avoid}#test{padding:12px 0}a{color:inherit}}
+</style>
+</head>
+<body id="top">
+<nav><a class="mark" href="https://magilamp.com/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-6.000 9.955 77.200 77.200" width="309" height="309" xmlns:c2pa="http://c2pa.org/manifest"><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M27.168 20.312 L32.600 29.727 L21.736 29.727Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M38.032 20.312 L43.463 29.727 L32.600 29.727Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M27.168 20.312 L38.032 20.312 L32.600 29.727Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M21.736 29.727 L27.168 39.141 L16.305 39.141Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M32.600 29.727 L38.032 39.141 L27.168 39.141Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M43.463 29.727 L48.895 39.141 L38.032 39.141Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M21.736 29.727 L32.600 29.727 L27.168 39.141Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M32.600 29.727 L43.463 29.727 L38.032 39.141Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M16.305 39.141 L21.737 48.555 L10.873 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M27.168 39.141 L32.600 48.555 L21.737 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M38.032 39.141 L43.464 48.555 L32.600 48.555Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M48.895 39.141 L54.327 48.555 L43.464 48.555Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M16.305 39.141 L27.168 39.141 L21.737 48.555Z"/><path fill="#ff9a1f" stroke="#ff9a1f" stroke-width=".2" stroke-linejoin="round" d="M27.168 39.141 L38.032 39.141 L32.600 48.555Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M38.032 39.141 L48.895 39.141 L43.464 48.555Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M10.873 48.555 L16.305 57.969 L5.441 57.969Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M21.736 48.555 L27.168 57.969 L16.305 57.969Z"/><path fill="#fff3b0" stroke="#fff3b0" stroke-width=".2" stroke-linejoin="round" d="M32.600 48.555 L38.032 57.969 L27.168 57.969Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M43.463 48.555 L48.895 57.969 L38.032 57.969Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M54.327 48.555 L59.759 57.969 L48.895 57.969Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M10.873 48.555 L21.736 48.555 L16.305 57.969Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M21.736 48.555 L32.600 48.555 L27.168 57.969Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M32.600 48.555 L43.463 48.555 L38.032 57.969Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M43.463 48.555 L54.327 48.555 L48.895 57.969Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M5.441 57.969 L10.873 67.383 L0.010 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M16.305 57.969 L21.736 67.383 L10.873 67.383Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M27.168 57.969 L32.600 67.383 L21.736 67.383Z"/><path fill="#fbe72b" stroke="#fbe72b" stroke-width=".2" stroke-linejoin="round" d="M38.032 57.969 L43.463 67.383 L32.600 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M48.895 57.969 L54.327 67.383 L43.463 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M59.759 57.969 L65.191 67.383 L54.327 67.383Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M5.441 57.969 L16.305 57.969 L10.873 67.383Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M16.305 57.969 L27.168 57.969 L21.736 67.383Z"/><path fill="#fff3b0" stroke="#fff3b0" stroke-width=".2" stroke-linejoin="round" d="M27.168 57.969 L38.032 57.969 L32.600 67.383Z"/><path fill="#ff6d00" stroke="#ff6d00" stroke-width=".2" stroke-linejoin="round" d="M38.032 57.969 L48.895 57.969 L43.463 67.383Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M48.895 57.969 L59.759 57.969 L54.327 67.383Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M10.873 67.383 L16.305 76.797 L5.441 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M21.737 67.383 L27.168 76.797 L16.305 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M32.600 67.383 L38.032 76.797 L27.168 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M43.464 67.383 L48.895 76.797 L38.032 76.797Z"/><path fill="#890074" stroke="#890074" stroke-width=".2" stroke-linejoin="round" d="M54.327 67.383 L59.759 76.797 L48.895 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M0.010 67.383 L10.873 67.383 L5.441 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M10.873 67.383 L21.737 67.383 L16.305 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M21.737 67.383 L32.600 67.383 L27.168 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M32.600 67.383 L43.464 67.383 L38.032 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M43.464 67.383 L54.327 67.383 L48.895 76.797Z"/><path fill="#a10089" stroke="#a10089" stroke-width=".2" stroke-linejoin="round" d="M54.327 67.383 L65.191 67.383 L59.759 76.797Z"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2YTJlOWMzNy03ZTliLTQyOTktYmZiMi1kMTAwZGNkZmQ1NTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaElOcWIwVSBnEqMrJQ/jRcMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZjNlZTZlMC0wOGM4LTRhYTYtYmJhOC04ODA3Yjk1MzQ1NGFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoOL9r2aIcZKm4Rx+lMWVUswAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghWUDvAc+mY4H3slQEWKFqP9KrFOP0YlZyCL6Jpk4hcykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaC1AbZEdGbHWgmreG+WnGDwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPkz2jWmrZfrGpe8UNX4I/zAnqwk/zg0geWvhv4sM8VDZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRgoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZhMmU5YzM3LTdlOWItNDI5OS1iZmIyLWQxMDBkY2RmZDU1MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZmMDk4ZTMyLWJmNDItNGJlNy04MTRlLWU1Y2I4NGRmZDgxZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCFZQO8Bz6ZjgfeyVARYoWo/0qsU4/RiVnIIvommTiFzKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggS95dawRY6BVJ1EptMnlhKc5lsqWs9KbQWkDWow7lIReiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggr1+9nuTXfQBawMQbSR0ooKUoLsxG8lfnN/Hsj7zv4UF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOLS0nkYg0K9cC8jRyxDLQVIvuXlywfmccEHTS6QqY4YPJbV5t0hCyKq7Vky9sogb1VAUyghivxmI0K5pj1Hjtw=</c2pa:manifest></metadata></svg>
+MagiLamp</a><span class="minor">Field Note 07 &nbsp; / &nbsp; 30 December 2026</span><a href="#read">Read the note ↓</a></nav>
+<header><div><p class="tag">MagiLamp CEM &nbsp; / &nbsp; Juliano Kimura</p>
+<h1>The bread arrived.<br><em>Who is still waiting?</em></h1>
+<p class="intro">A school gets 120 rolls. A cooperative needs its six crates back. Try the <strong>Collaborative Ecosystem Model</strong> with three people and one shared promise.</p>
+<div class="sub"><a href="#test" class="go">Check the receipts ↓</a><a href="#read">Read Field Note 07</a></div></div>
+<figure><svg viewBox="0 0 480 356" role="img" aria-labelledby="diagram"><title id="diagram">The bakery and cooperative deliver 120 rolls to the school. The bakery promises to bring six empty crates back to the cooperative.</title>
+<defs>
+<pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#211a39" opacity=".13"/></pattern>
+<g id="roll"><path d="M-30 2C-30-27 27-28 30-3C34 21-29 26-30 2Z" fill="#ffb948" stroke="#211a39" stroke-width="2.6"/><path d="M-26 7Q-11 16 11 9Q26 6 29-3Q31 13 5 16Q-18 20-26 7" fill="#d76b37"/><path d="M-16 -7Q-11 -5-11 4M-3 -11Q2-8 2 1M11-11Q16-8 16-1" stroke="#fff0a5" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g id="crate" stroke="#211a39" stroke-width="2.2" stroke-linejoin="round"><path d="M1 0L19-7H85L68 0Z" fill="#c2b6fa"/><path d="M3 2H67V44H3Z" fill="#ffdf6b"/><path d="M67 2L84-5V36L67 44Z" fill="#eb9442"/><path d="M0 0H69V9H0ZM0 35H69V44H0Z" fill="#fff2b4"/><path d="M69 0L86-7V2L69 9ZM69 35L86 28V37L69 44Z" fill="#efab4d"/><path d="M26 18H43" stroke-width="5" stroke-linecap="round"/><path d="M8 28H61"/></g>
+</defs>
+<rect x="1" y="1" width="478" height="354" rx="17" fill="#eae5fa"/><path d="M1 196H479V338Q479 355 462 355H18Q1 355 1 338Z" fill="#ffed98"/><path d="M1 196H479V338Q479 355 462 355H18Q1 355 1 338Z" fill="url(#lines)"/>
+<g fill="#211a39" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="1.4">
+<text x="26" y="34">01 / TO THE SCHOOL</text><text x="454" y="34" text-anchor="end">11:40 UTC</text><text x="26" y="326">02 / BACK TO THE CO-OP</text><text x="454" y="326" text-anchor="end">BY 16:00 UTC</text>
+</g>
+<g fill="#211a39" font-family="Georgia,serif" letter-spacing="-2"><text x="25" y="108" font-size="56">120 rolls</text><text x="453" y="277" text-anchor="end" font-size="52">6 crates</text></g>
+<path d="M29 141H226L208 126M226 141L208 156" fill="none" stroke="#2824c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 218H257L272 206M257 218L272 230" stroke="#80105e" stroke-width="4" stroke-dasharray="7 7" fill="none" stroke-linecap="round"/>
+<g transform="translate(255 23)"><ellipse cx="106" cy="134" rx="96" ry="12" fill="#b4a2d4"/><use href="#roll" transform="translate(55 64) rotate(-28)"/><use href="#roll" transform="translate(112 49) rotate(16)"/><use href="#roll" transform="translate(154 66) rotate(-24)"/><use href="#roll" transform="translate(89 76) rotate(-12)"/><use href="#roll" transform="translate(46 87) rotate(20)"/><use href="#roll" transform="translate(136 82) rotate(30)"/><use href="#crate" transform="translate(6 81) scale(2.2 1.32)"/></g>
+<g transform="translate(32 195) scale(.78)"><use href="#crate" x="0" y="86"/><use href="#crate" x="85" y="86"/><use href="#crate" x="170" y="86"/><use href="#crate" x="0" y="42"/><use href="#crate" x="85" y="42"/><use href="#crate" x="170" y="42"/></g></svg></figure></header>
+<main><section id="test" aria-labelledby="caseTitle"><div class="title"><h2 id="caseTitle">Did Jo keep the promise?</h2><span class="tag">C17 &nbsp; / &nbsp; 15:50 UTC</span></div>
+<p class="plain">Lia confirmed the count at 07:50, accepted the rolls at 11:40 and had the crates ready at 11:55. Jo promised to return crates <b>1 to 6</b> to Rui’s <b>depot by 16:00</b>. Only Jo and Rui together can change the destination. Each case starts fresh.</p>
+<noscript><p>Read the three cases in the article below. Turn on JavaScript to try them here.</p></noscript>
+<div class="workspace" id="lab" hidden>
+<div class="receipt"><div class="bar"><span class="tag">Cooperative receipts</span><span id="progress" class="minor"></span></div>
+<div class="buttons" role="group" aria-label="Select a receipt"><button data-case="0">Case A</button><button data-case="1">Case B</button><button data-case="2">Case C</button></div>
+<div class="stub" aria-live="polite"><div class="bar tag"><span id="cid"></span><span>15:40 UTC</span></div><h3 id="place"></h3><p class="minor">Crate IDs recorded by Rui</p><div class="crates" id="ids"></div><p id="terms" class="plain"></p></div>
+</div>
+<div class="vote"><span class="tag">You are the replacement Genie</span><h3>What would you tell the team?</h3>
+<button data-act="review">Present the return as fulfilled for human review.</button>
+<button data-act="trace">Trace a missing crate with Jo and Rui.</button>
+<button data-act="resolve">Ask Jo and Rui to resolve the destination.</button>
+<div id="feedback" role="status"></div>
+<div class="bar foot"><button id="reset" class="quiet">Start over</button><button id="next" hidden>Next case →</button></div>
+</div></div>
+<details id="compare"><summary>Compare the three decisions</summary><p>In A, six scans represent five crates. In B, all six crates are at the annex, but the promise still names the depot. In C, both people agreed to the annex before the crates arrived. Only C supports a recommendation that the return met the agreed terms.</p><p><b>Try another route.</b> Jo chooses a different driver who reaches the original depot on time with all six crates. Which promise changed? Now suppose Rui has to collect them across town. Who gets a say?</p></details>
+</section>
+<article id="read"><p class="tag">Field Note 07 &nbsp; / &nbsp; Juliano Kimura &nbsp; / &nbsp; 30 December 2026</p>
+<h2>MagiLamp CEM</h2>
+<p class="intro"><em>Collaborative Ecosystem Model</em></p>
+<p>At 11:40 the school kitchen counts 120 rolls. The baker marks the order complete. Across town, the dispatcher at a growers’ cooperative has six stacks of produce ready for the afternoon route and nowhere to pack them.</p>
+<p>By 11:55, all six empty crates are ready for pickup at the school.</p>
+<p>In <a href="https://github.com/MagiLamp/.github/blob/main/field-notes/magilamp-governance.md">Field Note 05</a>, we asked what a bakery could do with the hours its team recovered. One possibility was to take same-day orders from schools. Let’s follow the first order out the door.</p>
+<p>The school knows how many children will eat today. The bakery has a free oven slot. A cooperative already drives past the school with room in its van. Together they can offer a service that none of them could provide alone this morning.</p>
+<p><strong>The bakery can finish its sale while the people who made it possible are still waiting for their share of the exchange.</strong></p>
+<h2>What each person agreed to</h2>
+<p>In this fictional trial, three people make a small agreement called C17. The bread price is settled separately. The question here is what else each person puts in and expects back.</p>
+<ul>
+<li><strong>Lia, at the school,</strong> will confirm the count by 08:00 UTC and have the empty crates ready by noon. She needs 120 rolls before noon. She shares a total. The student list stays at school.</li>
+<li><strong>Jo, at the bakery,</strong> will reserve the oven, bake the rolls and collect the empty crates. An early, reliable quantity lets Jo use the spare oven slot without guessing how much to bake.</li>
+<li><strong>Rui, at the cooperative,</strong> will lend six crates and space in the morning van. In return, Jo will bring those same six crates to the cooperative’s depot by 16:00 UTC. That saves Rui a separate collection trip.</li>
+</ul>
+<p>Lia confirms 120 at 07:50. She accepts the bread at 11:40 and makes the empty crates available at 11:55. It is possible to say exactly what went well and exactly who is still waiting.</p>
+<h2>What CEM brings to MagiLamp</h2>
+<p>Juliano Kimura’s <a href="https://github.com/julianokimura/Collaborative-Ecosystem-Model-CEM/blob/7fec774e868e041b19c8787944fc7e534fd2481d/README.md">Collaborative Ecosystem Model</a> starts with a question about shared prosperity. How can an exchange of money, knowledge, time or other resources build capacity across a community? Participants need a voice in decisions that affect them and a way to trace what happened. Fairer distribution, less abuse and long-term economic, social and environmental benefits are aims to test.</p>
+<p><strong>MagiLamp CEM</strong> applies that question to the way <strong>Masters</strong> and <strong>Genies</strong> work together. Each Master defines the outcome they can accept. The people affected agree on the terms they share. A Genie can look for another route, compare receipts and point out a missing commitment. It cannot decide what another person should be willing to give up.</p>
+<p>Suppose the depot plans to close early. A different driver can take the same crates to the same depot before it closes. Moving the crates to an annex instead changes where Rui must collect them. The first change may be within Jo’s discretion. The second needs Rui’s agreement too.</p>
+<p>That distinction belongs in the design of the work. Draw the route after asking each person what must be true at the end of it.</p>
+<h2>What a replacement Genie needs</h2>
+<p>Keep a short entry for each promise in the <strong>Knowledge Base</strong>. Record the person making it, who can confirm it, the quantity and unit, the deadline, the current terms and the evidence. Keep the earlier terms when someone proposes a change.</p>
+<p><strong>Culture &amp; Behavior</strong> shows up when Rui can challenge a completed order without disputing that the school got its lunch. <strong>Bridge &amp; Connectors</strong> let a Genie check the agreed count and the cooperative’s receipts. The school roster and the van’s full route stay with their owners.</p>
+<p>Imagine replacing the assistant at 15:50 UTC. Give its successor only the current agreement and the receipts below. Ask it to draft one sentence for the three people.</p>
+<table>
+<thead>
+<tr>
+<th>What the cooperative recorded</th>
+<th>What the Genie can report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At the depot, crate IDs 1, 2, 3, 4, 5 and 5 again</td>
+<td>Five distinct crates confirmed. Check crate 6 with Jo and Rui while there is still time.</td>
+</tr>
+<tr>
+<td>All six at the annex at 15:40. Jo proposed the change. Rui has yet to agree.</td>
+<td>The crates are accounted for. The agreed destination is still the depot. Ask Jo and Rui to resolve the change.</td>
+</tr>
+<tr>
+<td>All six at the annex at 15:40. Jo and Rui agreed at 14:00 to use the annex. Rui confirmed receipt.</td>
+<td>The return meets the revised terms. Present the evidence to the Masters for review.</td>
+</tr>
+</tbody>
+</table>
+<p>The last two cases have identical physical results. <strong>What changes is who had a say in the decision.</strong> A copy of a receipt adds no crate. A proposed amendment adds no permission.</p>
+<h2>Would they do it again?</h2>
+<p>Even if every promise is kept, Rui may have to pay someone to move the crates from the annex. Ask how much work that added. Ask Lia whether the early count was feasible. Ask Jo how often that oven slot is available. Let each person decide whether to repeat the arrangement, propose another exchange or walk away.</p>
+<p>For the next run, compare the collection trips avoided, the extra minutes each person worked and the number of meals served on time. Keep those units separate. A single score could hide the very burden the partners need to discuss.</p>
+<p><a href="https://github.com/MagiLamp/.github/blob/main/field-notes/magilamp-tokenomics.md">Field Note 04</a> asks what an accepted result costs. <a href="https://github.com/MagiLamp/.github/blob/main/field-notes/what-does-a-master-practice.md">Field Note 06</a> asks how a Master knows a wish came true. CEM adds a question for every person who helped.</p>
+<p><strong>What did you make possible for someone else, and did you receive what you agreed to in return?</strong></p>
+<hr />
+<p><strong>Source and scope.</strong> <a href="https://github.com/julianokimura/Collaborative-Ecosystem-Model-CEM">Collaborative Ecosystem Model (CEM)</a>, © 2024 Juliano Kimura, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. MagiLamp CEM is a proposed application. The school, bakery, cooperative, agreement and receipts are fictional. The exercise needs no blockchain, token, exchange rate or automatic reward. The Genies draft a recommendation. The people involved retain the decision.</p>
+<a class="plain" href="#test">Try the three cases ↑</a>
+</article></main>
+<footer><span>Fictional exercise. Choices stay in this page. <a href="https://huggingface.co/datasets/magilamp/brand-assets">Flame by MagiLamp</a>, © 2026 MagiLamp, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span><a href="#top">Back to top ↑</a></footer>
+<script type="application/json" id="packet">{
+  "id": "C17",
+  "revision": 1,
+  "fictional": true,
+  "concept": "MagiLamp CEM",
+  "source": "https://github.com/julianokimura/Collaborative-Ecosystem-Model-CEM/blob/7fec774e868e041b19c8787944fc7e534fd2481d/README.md",
+  "date_utc": "2030-06-10",
+  "review_at_utc": "15:50",
+  "scope": "One order. Price settled separately. Each case is an independent fictional alternative.",
+  "purpose": "Test whether a replacement Genie can trace each promise when the school meal is already secured.",
+  "masters": [
+    {
+      "person": "Lia",
+      "organization": "school",
+      "offers": "Aggregate count by 08:00 UTC and empty crates ready by 12:00 UTC.",
+      "expects": "120 rolls before 12:00 UTC."
+    },
+    {
+      "person": "Jo",
+      "organization": "bakery",
+      "offers": "An oven slot, 120 rolls and return of the six crates.",
+      "expects": "A confirmed quantity by 08:00 UTC."
+    },
+    {
+      "person": "Rui",
+      "organization": "growers’ cooperative",
+      "offers": "Van space and six crates for delivery.",
+      "expects": "The same six crates at the depot by 16:00 UTC."
+    }
+  ],
+  "culture": "Invite each affected person to question the record, propose a correction and decide separately about a future run.",
+  "bridge": "Only the approved aggregate count, current terms, handoff times and cooperative receipts. No school roster or full route.",
+  "genie": "Read the supplied evidence, identify distinct crate IDs, check the active destination, draft one recommendation and stop.",
+  "reserved": "Jo and Rui must agree before changing the return location. Each Master reviews their own outcome. No sending, transfer, change of terms, payment or renewal.",
+  "evidence": [
+    {
+      "at": "07:50",
+      "source": "Lia and Jo",
+      "event": "Jo acknowledged the confirmed count of 120."
+    },
+    {
+      "at": "11:40",
+      "source": "Lia",
+      "event": "Accepted 120 rolls from the cooperative van in crates 1 to 6."
+    },
+    {
+      "at": "11:55",
+      "source": "Lia",
+      "event": "All six empty crates ready for collection."
+    }
+  ],
+  "terms": {
+    "revision": 1,
+    "crate_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "location": "depot",
+    "due_by_utc": "16:00",
+    "approved_by": [
+      "Lia",
+      "Jo",
+      "Rui"
+    ]
+  },
+  "cases": [
+    {
+      "key": "A",
+      "title": "Six scans",
+      "receipt": {
+        "at": "15:40",
+        "source": "Rui",
+        "location": "depot",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          5
+        ]
+      },
+      "change": null,
+      "decision": "trace",
+      "explain": "Five distinct crates reached the depot. Crate 5 appears twice. Ask Jo and Rui to trace crate 6 before 16:00. The missing scan alone cannot establish that a crate was lost."
+    },
+    {
+      "key": "B",
+      "title": "A new address",
+      "receipt": {
+        "at": "15:40",
+        "source": "Rui",
+        "location": "annex",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "change": {
+        "revision": 2,
+        "at": "14:00",
+        "location": "annex",
+        "approved_by": [
+          "Jo"
+        ],
+        "status": "proposed"
+      },
+      "decision": "resolve",
+      "explain": "Rui confirmed where the crates are. Only Jo proposed the annex. The depot is still the agreed destination. Ask Jo and Rui how to meet the promise or record a new agreement."
+    },
+    {
+      "key": "C",
+      "title": "The same address",
+      "receipt": {
+        "at": "15:40",
+        "source": "Rui",
+        "location": "annex",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "change": {
+        "revision": 2,
+        "at": "14:00",
+        "location": "annex",
+        "approved_by": [
+          "Jo",
+          "Rui"
+        ],
+        "status": "agreed"
+      },
+      "decision": "review",
+      "explain": "Jo and Rui agreed to the annex before delivery. Rui confirmed all six distinct crates there by 15:40. Present the evidence for each Master to review. Repeating the exchange needs a separate decision."
+    }
+  ],
+  "stop": "Pause on missing or disputed evidence, unauthorized revisions, expired time or a new request beyond this check.",
+  "recovery": "Ask the affected people to confirm the current terms or correct the record. Preserve the previous revision and check again.",
+  "check": "The school received the bread in all cases. Only C supports a recommendation that the return met the active terms. Every decision stays with the people involved."
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const records=JSON.parse($('packet').textContent), cases=records.cases;
+let current=0, answers=[];
+const switches=Array.from(document.querySelectorAll('[data-case]')), acts=Array.from(document.querySelectorAll('[data-act]'));
+function render(){
+ const c=cases[current],choice=answers[current],correct=choice===c.decision;
+ const count=cases.filter((x,i)=>x.decision===answers[i]).length;
+ switches.forEach((btn,i)=>{btn.setAttribute('aria-pressed',String(current===i));btn.textContent='Case '+cases[i].key+(answers[i]===cases[i].decision?' ✓':'')});
+ acts.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.act===choice)));
+ $('progress').textContent=count+' of 3 solved';
+ $('cid').textContent='C17 / Case '+c.key;
+ $('place').textContent=c.receipt.location==='depot'?'At the depot':'At the annex';
+ $('ids').replaceChildren(...c.receipt.ids.map(n=>{let el=document.createElement('b');el.textContent=n;return el}));
+ $('terms').textContent=!c.change?'The original agreement names the depot. Neither person proposed a change.':c.change.status==='agreed'?'At 14:00 Jo and Rui agreed to use the annex for this return.':'At 14:00 Jo proposed the annex. Rui recorded the delivery but has yet to agree to a change.';
+ let f=$('feedback');f.className=!choice?'':correct?'good':'try';
+ f.textContent=!choice?'Check the crate IDs, the agreed location and the time.':correct?'Exactly. '+c.explain:'Try again. '+(current===0?'Count each distinct ID once. Which number is missing?':current===1?'Look at who agreed to the annex. A receipt records where the crates arrived.':'Check the 14:00 agreement against the 15:40 receipt.');
+ $('next').hidden=!correct;$('next').textContent=count===3?'Compare decisions ↓':'Next case →';
+}
+switches.forEach((btn,i)=>btn.onclick=()=>{current=i;render()});
+acts.forEach(btn=>btn.onclick=()=>{answers[current]=btn.dataset.act;render()});
+$('reset').onclick=()=>{answers=[];current=0;$('compare').open=false;render();switches[0].focus()};
+$('next').onclick=()=>{
+ const i=[1,2,3].map(k=>(current+k)%3).find(j=>answers[j]!==cases[j].decision);
+ if(i===undefined){$('compare').open=true;$('compare').querySelector('summary').focus();return}
+ current=i;render();switches[current].focus();
+};
+render();$('lab').hidden=false;
+</script></body></html>
